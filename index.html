@@ -1,0 +1,1871 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#03040b">
+<title>Event Horizon · GATE &amp; CSIR-NET Physics PYQs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{
+  --void:#03040b; --deep:#090b1d; --panel:rgba(12,15,36,.74); --panel-solid:#0d1029; --raise:rgba(24,29,66,.72);
+  --line:rgba(130,150,255,.14); --line-2:rgba(130,170,255,.30);
+  --text:#e8ecff; --muted:#8f98c8; --faint:#5d6594;
+  --cyan:#3fe0ff; --violet:#9d6cff; --amber:#ffb547; --green:#46e2a0; --red:#ff5d7d;
+  --display:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;
+  --body:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--void);color:var(--text);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:rgba(5,6,16,.86)}
+#cosmos{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.no-webgl #cosmos{background:radial-gradient(ellipse at 70% 30%,rgba(157,108,255,.25),transparent 55%),radial-gradient(ellipse at 20% 80%,rgba(63,224,255,.15),transparent 50%),var(--void)}
+#app{position:relative;z-index:1;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:.01em;margin:0}
+.muted{color:var(--muted)} .faint{color:var(--faint)}
+.num{font-family:var(--display);font-variant-numeric:tabular-nums}
+
+/* ---------- buttons & inputs ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:1px solid var(--line-2);background:var(--raise);color:var(--text);padding:.62em 1.1em;border-radius:10px;cursor:pointer;font-weight:600;font-size:15px;transition:background .15s,border-color .15s,transform .1s;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--cyan)} .btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.primary{background:linear-gradient(100deg,#2bc8ee,#7b5cff);border-color:transparent;color:#05061a}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent}
+.btn.danger{border-color:rgba(255,93,125,.5);color:#ffb3c2}
+.btn.small{padding:.38em .75em;font-size:13.5px;border-radius:8px}
+.btn.big{padding:.9em 1.4em;font-size:16.5px;border-radius:12px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:13.5px;color:var(--muted);font-weight:500}
+.input,select.input,textarea.input{width:100%;background:rgba(4,6,20,.7);border:1px solid var(--line-2);border-radius:10px;padding:.65em .8em;outline:none}
+.input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(63,224,255,.15)}
+textarea.input{min-height:90px;resize:vertical;line-height:1.5}
+.err{color:#ff9db2;font-size:14px;min-height:1.2em}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+
+/* ---------- login / hero ---------- */
+.hero{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;align-items:end;justify-items:center;padding:24px 20px 28px}
+.hero-inner{width:min(460px,100%);text-align:center;padding-top:48vh}
+.wordmark{font-family:var(--display);font-weight:700;font-size:clamp(34px,8vw,70px);line-height:1.05;letter-spacing:.12em;text-transform:uppercase;
+  background:linear-gradient(180deg,#fff 20%,#b9c4ff 70%,#7f8cd8);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px rgba(157,108,255,.25)}
+.tagline{color:var(--muted);margin:14px auto 26px;max-width:32ch}
+.keybox{display:flex;gap:8px;background:rgba(6,8,24,.75);border:1px solid var(--line-2);border-radius:14px;padding:6px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.keybox input{flex:1;min-width:0;background:transparent;border:0;outline:none;padding:.6em .7em;font-family:var(--display);font-size:18px;letter-spacing:.12em;text-transform:uppercase}
+.keybox input::placeholder{color:var(--faint);letter-spacing:.08em}
+.hero .links{margin-top:16px;font-size:14px}
+.linkbtn{background:none;border:0;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px}
+.linkbtn:hover{color:var(--text)}
+.preview-note{font-size:13px;color:var(--faint);text-align:center;max-width:60ch}
+.contact{font-size:14px;color:var(--muted);margin:10px 0 0}
+.demo-card{margin-top:18px;text-align:left;background:rgba(6,8,24,.78);border:1px solid var(--line-2);border-radius:16px;padding:16px 18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.demo-card h2{font-size:16px;margin-bottom:6px}
+.demo-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.demo-row .muted{font-size:12.5px}
+.demo-key{font-size:16px;letter-spacing:.06em;user-select:all;word-break:break-all}
+.demo-pill{border-color:var(--amber);color:var(--amber)}
+.demo-warn{font-size:13px;line-height:1.5;color:#ffd79a;background:rgba(255,181,71,.1);border:1px solid rgba(255,181,71,.35);border-radius:10px;padding:8px 12px;margin:10px 0}
+.how{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:56px clamp(16px,3vw,32px) 72px}
+.how.in-modal{padding:0}
+.how-title{font-size:clamp(26px,4vw,36px);line-height:1.1}
+.how-lead{color:var(--muted);margin:10px 0 22px;max-width:62ch}
+.how-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.how-side{display:flex;flex-direction:column;gap:18px}
+.how-h{font-size:17px;margin-bottom:10px}
+.how-steps,.how-admin,.pay-steps{margin:0;padding:0;list-style:none}
+.how-steps li{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.how-steps li:first-child{border-top:0;padding-top:4px}
+.how-n{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(63,224,255,.14);border:1px solid var(--cyan);color:var(--cyan);font-weight:600}
+.how-steps p,.how-admin p{margin:4px 0 0;color:var(--muted);font-size:14.5px;line-height:1.55}
+.how-admin li{padding:10px 0;border-top:1px solid var(--line)}
+.how-admin li:first-child{border-top:0;padding-top:0}
+.pay-card .qr{margin:4px auto 12px}
+.pay-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 12px;font-size:14.5px}
+.pay-dl dt{color:var(--muted)}.pay-dl dd{margin:0;word-break:break-all}
+.pay-steps{counter-reset:p;font-size:14px;color:var(--muted)}
+.pay-steps li{counter-increment:p;padding:3px 0 3px 26px;position:relative}
+.pay-steps li::before{content:counter(p);position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:rgba(157,108,255,.25);color:var(--text);font-size:11.5px;display:grid;place-items:center}
+.how-try{margin:20px 0 0;color:var(--muted);font-size:14.5px}
+@media (max-width:900px){.how-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.hide-xs{display:none}}
+.contact a,.site-foot a{color:var(--cyan);text-underline-offset:3px}
+.site-foot{text-align:center;margin:28px 0 6px;font-size:14px;color:var(--muted)}
+
+/* ---------- shell ---------- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:14px;padding:12px clamp(14px,3vw,28px);background:rgba(5,6,16,.86);border-bottom:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.brand{font-family:var(--display);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:15px;display:flex;align-items:center;gap:10px}
+.brand i{width:18px;height:18px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #ffb547,0 0 14px 3px rgba(255,181,71,.6),0 0 30px 6px rgba(157,108,255,.4);display:inline-block}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);border-radius:999px;padding:.28em .8em;font-size:13.5px;background:rgba(10,13,32,.7)}
+.pill b{font-family:var(--display);font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pad{padding:clamp(16px,2.4vw,24px)}
+.section-title{font-size:20px;margin-bottom:4px}
+
+/* ---------- builder ---------- */
+.builder{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}
+.subject{border-top:1px solid var(--line)}
+.subject:first-child{border-top:0}
+.subj-head{display:flex;align-items:center;gap:12px;padding:14px 4px;cursor:pointer;user-select:none}
+.subj-head h3{font-size:17px;font-weight:600}
+.subj-head .count{color:var(--muted);font-size:13.5px}
+.chev{transition:transform .2s;color:var(--muted)}
+.subject.open .chev{transform:rotate(90deg)}
+.chips{display:none;flex-wrap:wrap;gap:8px;padding:0 4px 16px 4px}
+.subject.open .chips{display:flex}
+.chip{border:1px solid var(--line-2);background:rgba(8,10,28,.6);border-radius:999px;padding:.4em .85em;font-size:14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.chip .n{font-family:var(--display);color:var(--muted);font-size:12.5px}
+.chip.on{background:rgba(63,224,255,.14);border-color:var(--cyan);color:#dff9ff}
+.chip.on .n{color:var(--cyan)}
+.chip[disabled]{opacity:.35;cursor:default}
+.check{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line-2);display:inline-grid;place-items:center;flex:none}
+.check.on{background:var(--cyan);border-color:var(--cyan);color:#05061a}
+.check.part{border-color:var(--cyan)} .check.part::after{content:"";width:9px;height:2px;background:var(--cyan)}
+.side{position:sticky;top:84px;display:flex;flex-direction:column;gap:18px}
+.bignum{font-family:var(--display);font-size:56px;line-height:1;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--cyan)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line-2);border-radius:10px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:.55em .3em;font-size:13.5px;cursor:pointer;color:var(--muted)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:rgba(157,108,255,.22);color:var(--text)}
+.kv{display:flex;justify-content:space-between;font-size:14.5px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border-bottom:0}
+.history .item{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.history .item:first-child{border-top:0}
+.scorebadge{font-family:var(--display);font-size:18px;min-width:76px}
+.empty{color:var(--muted);font-size:14.5px;padding:8px 0}
+
+/* ---------- exam ---------- */
+.exam{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.qmeta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;font-size:13.5px;color:var(--muted)}
+.qnum{font-family:var(--display);font-size:15px;color:var(--text);font-weight:600}
+.tag{border:1px solid var(--line-2);border-radius:6px;padding:.1em .5em;font-size:12.5px}
+.qtext{font-size:18px;line-height:1.7;margin:4px 0 22px;max-width:72ch;overflow-x:auto}
+.qtext mjx-container,.opt mjx-container,.sol mjx-container{max-width:100%}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;background:rgba(6,8,24,.6);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:16.5px;line-height:1.6;transition:border-color .12s,background .12s;overflow-x:auto}
+.opt:hover{border-color:var(--line-2)}
+.opt .letter{font-family:var(--display);width:30px;height:30px;flex:none;border-radius:8px;display:grid;place-items:center;border:1px solid var(--line-2);font-weight:600;font-size:14px}
+.opt.sel{border-color:var(--cyan);background:rgba(63,224,255,.09)}
+.opt.sel .letter{background:var(--cyan);color:#05061a;border-color:var(--cyan)}
+.opt.correct{border-color:var(--green);background:rgba(70,226,160,.09)}
+.opt.correct .letter{background:var(--green);color:#03150d;border-color:var(--green)}
+.opt.wrong{border-color:var(--red);background:rgba(255,93,125,.09)}
+.opt.wrong .letter{background:var(--red);color:#1a0309;border-color:var(--red)}
+.qactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.timer{font-family:var(--display);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.timer.low{color:var(--amber)} .timer.crit{color:var(--red)}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pbtn{aspect-ratio:1;border-radius:10px;border:1px solid var(--line-2);background:rgba(6,8,24,.6);cursor:pointer;font-family:var(--display);font-weight:600;font-size:14.5px;position:relative}
+.pbtn.ans{background:rgba(70,226,160,.2);border-color:var(--green)}
+.pbtn.mark{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber)}
+.pbtn.mark::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.pbtn.cur{outline:2px solid var(--cyan);outline-offset:2px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12.5px;color:var(--muted);margin-top:14px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid var(--line-2)}
+.legend .l-ans::before{background:rgba(70,226,160,.4);border-color:var(--green)}
+.legend .l-mark::before{border-color:var(--amber);background:rgba(255,181,71,.25)}
+.progressbar{height:3px;background:var(--line);position:relative}
+.progressbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+.palette-toggle{display:none}
+
+/* ---------- results ---------- */
+.result-hero{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.ring{width:170px;height:170px}
+.score{font-family:var(--display);font-size:clamp(44px,7vw,64px);font-weight:600;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(6,8,24,.5)}
+.stat .v{font-family:var(--display);font-size:24px;font-weight:600}
+.stat .k{font-size:12.5px;color:var(--muted)}
+.bars .b{display:grid;grid-template-columns:200px 1fr 70px;gap:12px;align-items:center;font-size:14px;margin:8px 0}
+.bars .track{height:8px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
+.bars .track i{display:block;height:100%}
+.review-item{border-top:1px solid var(--line);padding:22px 0}
+.review-item:first-child{border-top:0}
+.sol{margin-top:14px;border-left:3px solid var(--violet);background:rgba(157,108,255,.08);padding:12px 16px;border-radius:0 12px 12px 0;line-height:1.7;overflow-x:auto}
+.sol h4{margin:0 0 4px;font-family:var(--display);font-size:14px;color:#cdbbff;font-weight:600}
+.state{font-size:13px;font-weight:600;padding:.15em .6em;border-radius:6px}
+.state.correct{background:rgba(70,226,160,.16);color:var(--green)}
+.state.wrong{background:rgba(255,93,125,.16);color:#ff9db2}
+.state.skipped{background:rgba(143,152,200,.16);color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- admin ---------- */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto}
+.tabs button{background:none;border:0;padding:.75em 1em;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;font-weight:600;white-space:nowrap}
+.tabs button.on{color:var(--text);border-bottom-color:var(--cyan)}
+.tabs .badge{background:var(--amber);color:#1b1100;border-radius:99px;padding:0 .5em;font-size:12px;margin-left:6px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:13px;padding:10px 10px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:rgba(130,150,255,.04)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.filters3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:2fr 2fr 1fr auto;gap:12px;align-items:end}
+.qrow{padding:14px 0;border-top:1px solid var(--line);display:flex;gap:14px}
+.qrow:first-child{border-top:0}
+.qrow .txt{flex:1;min-width:0;font-size:15px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.passkey{font-family:var(--display);font-size:clamp(20px,4.6vw,28px);letter-spacing:.08em;text-align:center;padding:18px;border:1px dashed var(--cyan);border-radius:12px;background:rgba(63,224,255,.06);word-break:break-all;user-select:all}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;white-space:pre-wrap;background:rgba(4,6,20,.8);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto}
+.switch{position:relative;width:46px;height:26px;border-radius:99px;background:var(--line-2);border:0;cursor:pointer;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.switch.on{background:var(--cyan)} .switch.on::after{left:23px}
+
+/* ---------- modal & toast ---------- */
+.modal-back{position:fixed;inset:0;z-index:50;background:rgba(2,3,10,.7);display:grid;place-items:center;padding:18px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal{width:min(560px,100%);max-height:calc(100vh - 36px);overflow:auto;background:var(--panel-solid);border:1px solid var(--line-2);border-radius:18px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal.wide{width:min(980px,100%)}
+.modal h2{font-size:22px;margin-bottom:6px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:#141836;border:1px solid var(--line-2);padding:.7em 1.1em;border-radius:12px;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:90vw}
+.toast.bad{border-color:var(--red)} .toast.good{border-color:var(--green)}
+.qr{background:#fff;padding:10px;border-radius:12px;width:max-content;margin:6px auto}
+.divider{display:flex;align-items:center;gap:10px;color:var(--faint);font-size:13px;margin:18px 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+@media (max-width:900px){
+  .builder,.exam{grid-template-columns:1fr}
+  .side{position:static}
+  .exam .palette-panel{position:fixed;inset:auto 0 0 0;z-index:30;border-radius:18px 18px 0 0;max-height:65vh;overflow:auto;transform:translateY(105%);transition:transform .25s;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+  .exam .palette-panel.open{transform:none}
+  .palette-toggle{display:inline-flex}
+  .result-hero{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .bars .b{grid-template-columns:110px 1fr 56px}
+  .grid2,.grid3,.filters3{grid-template-columns:1fr}
+  .hide-sm{display:none}
+  .hero-inner{padding-top:40vh}
+  .keybox input{font-size:16px;letter-spacing:.05em}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+  svg: { fontCache: "global" },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code", "input"] },
+  startup: { typeset: false, ready() { MathJax.startup.defaultReady(); (window.__mjQueue || []).forEach((el) => el.isConnected && MathJax.typesetPromise([el]).catch(() => {})); window.__mjQueue = []; } }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<canvas id="cosmos" aria-hidden="true"></canvas>
+<div id="app"><main class="hero"><div class="hero-inner"><h1 class="wordmark">Event Horizon</h1><p class="tagline">Loading…</p></div></main></div>
+<div id="toast" aria-live="polite"></div>
+<script>window.EH_MODE = "demo";</script>
+<script>/* Event Horizon core: passkeys, sessions, credits, payments, papers, grading.
+   Runs unchanged in Node (server) and in the browser (preview mode). */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.EHCore = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  const PRICE_RUPEES = 10;
+  const MAX_QUESTIONS = 40;
+  const SESSION_DAYS = 30;
+  const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 32 chars, no 0/O/1/I
+
+  class AppError extends Error {
+    constructor(code, message, status) { super(message); this.code = code; this.status = status || 400; }
+  }
+  const fail = (code, msg, status) => { throw new AppError(code, msg, status); };
+
+  const DEFAULT_SETTINGS = {
+    upiId: "8005882710@pthdfc", payeeName: "Himanshu Sharma",
+    contactPhone: "8005882710", website: "https://himix369.github.io/My-portfolio/",
+    bindDevice: true, negative: 1 / 3, adminKeyHash: "",
+  };
+
+  function emptyDb(seed) {
+    const questions = {};
+    (seed && seed.questions || []).forEach((q) => { questions[q.id] = q; });
+    return {
+      version: 1,
+      settings: { ...DEFAULT_SETTINGS, contactSeeded: true },
+      subjects: (seed && seed.subjects) || [],
+      questions, students: {}, sessions: {}, payments: {}, attempts: {},
+      seq: (seed && seed.questions || []).length,
+    };
+  }
+
+  function createCore(opts) {
+    const { load, save, hmac, randomHex, razorpay = null, demo = false, seed = null } = opts;
+    const now = opts.now || (() => Date.now());
+    let db = null;
+    let chain = Promise.resolve();
+
+    // Serialize every operation so concurrent requests can't interleave writes.
+    function run(fn) {
+      const p = chain.then(async () => {
+        if (!db) {
+          db = (await load()) || emptyDb(seed);
+          db.settings = { ...DEFAULT_SETTINGS, ...db.settings };
+          if (!db.settings.contactSeeded) { // first run of this version: fill in owner details once
+            ["upiId", "payeeName", "contactPhone", "website"].forEach((k) => { if (!db.settings[k]) db.settings[k] = DEFAULT_SETTINGS[k]; });
+            db.settings.contactSeeded = true;
+          }
+        }
+        return fn();
+      });
+      chain = p.catch(() => {});
+      return p;
+    }
+    const persist = () => save(db);
+
+    const rid = (n) => randomHex(n || 8);
+    function makePasskey() {
+      const hex = randomHex(16);
+      let s = "";
+      for (let i = 0; i < 32; i += 2) s += ALPHABET[parseInt(hex.slice(i, i + 2), 16) % 32];
+      return "EH-" + s.match(/.{4}/g).join("-");
+    }
+    const normKey = (k) => String(k || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^EH/, "");
+
+    async function newSession(role, sid) {
+      const token = randomHex(32);
+      db.sessions[await hmac("sess:" + token)] = { role, sid: sid || null, exp: now() + SESSION_DAYS * 864e5 };
+      // prune expired sessions
+      for (const [k, s] of Object.entries(db.sessions)) if (s.exp < now()) delete db.sessions[k];
+      return token;
+    }
+    async function auth(token, role) {
+      if (!token) fail("auth", "Sign in to continue.", 401);
+      const s = db.sessions[await hmac("sess:" + token)];
+      if (!s || s.exp < now()) fail("auth", "Your session has ended. Sign in again.", 401);
+      if (role && s.role !== role) fail("forbidden", "This action needs admin access.", 403);
+      if (s.role === "student") {
+        const st = db.students[s.sid];
+        if (!st) fail("auth", "This account no longer exists.", 401);
+        if (!st.active) fail("blocked", "This passkey has been paused by the admin.", 403);
+        return { session: s, student: st };
+      }
+      return { session: s };
+    }
+
+    const publicStudent = (st) => ({
+      id: st.id, name: st.name, contact: st.contact, credits: st.credits, active: st.active,
+      deviceBound: !!st.deviceId, keyHint: st.keyHint, createdAt: st.createdAt, lastLogin: st.lastLogin || null,
+      attempts: Object.values(db.attempts).filter((a) => a.sid === st.id).length,
+    });
+    const stripQ = (q) => ({ id: q.id, subject: q.subject, chapter: q.chapter, source: q.source, q: q.q, options: q.options });
+
+    function chapterIndex() {
+      const idx = {};
+      db.subjects.forEach((s) => s.chapters.forEach((c) => { idx[c.id] = { subject: s.code, name: c.name }; }));
+      return idx;
+    }
+    function validateQuestion(q) {
+      const idx = chapterIndex();
+      const errs = [];
+      if (!q || typeof q !== "object") return ["not an object"];
+      if (!idx[q.chapter]) errs.push(`unknown chapter "${q.chapter}"`);
+      else q.subject = idx[q.chapter].subject;
+      if (!q.q || !String(q.q).trim()) errs.push("question text is empty");
+      if (!Array.isArray(q.options) || q.options.length !== 4 || q.options.some((o) => !String(o || "").trim())) errs.push("needs exactly 4 non-empty options");
+      if (!(Number.isInteger(q.answer) && q.answer >= 0 && q.answer <= 3)) errs.push("answer must be 0-3 (a-d)");
+      if (!q.solution || !String(q.solution).trim()) errs.push("solution is empty");
+      return errs;
+    }
+
+    function grade(at) {
+      const neg = Number(db.settings.negative) || 0;
+      let correct = 0, wrong = 0, skipped = 0;
+      const per = {};
+      const items = at.qids.map((qid) => {
+        const q = db.questions[qid] || at.snapshot[qid];
+        const sel = at.answers[qid];
+        const ok = sel === q.answer;
+        const state = sel === undefined || sel === null ? "skipped" : ok ? "correct" : "wrong";
+        if (state === "correct") correct++; else if (state === "wrong") wrong++; else skipped++;
+        const p = (per[q.subject] = per[q.subject] || { correct: 0, wrong: 0, skipped: 0 });
+        p[state]++;
+        return { ...stripQ(q), answer: q.answer, solution: q.solution, selected: sel === undefined ? null : sel, state, marked: !!(at.marked || {})[qid] };
+      });
+      const score = Math.round((correct - wrong * neg) * 100) / 100;
+      return { correct, wrong, skipped, score, maxScore: at.qids.length, negative: neg, perSubject: per, items };
+    }
+
+    function attemptView(at, includeSolutions) {
+      const base = {
+        id: at.id, status: at.status, createdAt: at.createdAt, submittedAt: at.submittedAt || null,
+        timeLimitSec: at.timeLimitSec, deadline: at.deadline, chapters: at.chapters, count: at.qids.length,
+        answers: at.answers, marked: at.marked || {}, elapsedSec: at.elapsedSec || null, now: now(),
+      };
+      if (at.status === "submitted" && includeSolutions) return { ...base, result: grade(at) };
+      if (at.status === "submitted") return { ...base, score: at.score, correct: at.correct, wrong: at.wrong };
+      return { ...base, questions: at.qids.map((id) => stripQ(db.questions[id] || at.snapshot[id])) };
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = parseInt(randomHex(4), 16) % (i + 1);
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function finishAttempt(at) {
+      const g = grade(at);
+      Object.assign(at, { status: "submitted", submittedAt: now(), score: g.score, correct: g.correct, wrong: g.wrong });
+      at.elapsedSec = Math.min(Math.round((at.submittedAt - at.createdAt) / 1000), at.timeLimitSec || Infinity);
+    }
+    function autoClose(at) {
+      // Close papers whose timer ran out (with 60 s grace for network delay).
+      if (at.status === "active" && at.deadline && now() > at.deadline + 60e3) finishAttempt(at);
+    }
+
+    async function credit(st, method, extra) {
+      const id = "pay_" + rid(6);
+      db.payments[id] = { id, sid: st.id, amount: PRICE_RUPEES, method, status: "approved", createdAt: now(), ...extra };
+      st.credits += 1;
+      return id;
+    }
+
+    const ops = {
+      // ---------- public ----------
+      status: async () => ({
+        adminReady: !!db.settings.adminKeyHash, demo, price: PRICE_RUPEES, maxQuestions: MAX_QUESTIONS, negative: Number(db.settings.negative) || 0,
+        ownerName: db.settings.payeeName || "", upiId: db.settings.upiId || "", contactPhone: db.settings.contactPhone || "", website: db.settings.website || "",
+      }),
+      demoBootstrap: async () => {
+        if (!demo) fail("forbidden", "Not available.", 403);
+        const ADMIN = "demo-admin-2026", PASS = "EH-DEMO-PHYS-ICS2-2026";
+        let changed = false;
+        if (!db.settings.adminKeyHash) { db.settings.adminKeyHash = await hmac("admin:" + ADMIN); changed = true; }
+        const h = await hmac("pk:" + normKey(PASS));
+        if (!Object.values(db.students).some((x) => x.keyHash === h)) {
+          db.students.stu_demo = { id: "stu_demo", name: "Demo Student", contact: "", credits: 3, active: true, keyHash: h, keyHint: PASS.slice(-4), deviceId: null, createdAt: now() };
+          changed = true;
+        }
+        if (changed) await persist();
+        return { adminKey: ADMIN, passkey: PASS };
+      },
+      adminSetup: async ({ key }) => {
+        if (!demo) fail("forbidden", "Set ADMIN_KEY on the server instead.", 403);
+        if (db.settings.adminKeyHash) fail("exists", "An admin key already exists.");
+        if (!key || String(key).length < 8) fail("weak", "Use at least 8 characters for the admin key.");
+        db.settings.adminKeyHash = await hmac("admin:" + key);
+        const token = await newSession("admin");
+        await persist();
+        return { token };
+      },
+      adminLogin: async ({ key }) => {
+        if (!db.settings.adminKeyHash || (await hmac("admin:" + key)) !== db.settings.adminKeyHash) fail("badkey", "That admin key is not correct.", 401);
+        const token = await newSession("admin");
+        await persist();
+        return { token };
+      },
+      studentLogin: async ({ passkey, deviceId }) => {
+        const h = await hmac("pk:" + normKey(passkey));
+        const st = Object.values(db.students).find((s) => s.keyHash === h);
+        if (!st) fail("badkey", "That passkey is not valid. Check it with your admin.", 401);
+        if (!st.active) fail("blocked", "This passkey has been paused by the admin.", 403);
+        if (db.settings.bindDevice) {
+          if (!deviceId) fail("device", "This browser could not be identified. Enable storage and try again.");
+          if (st.deviceId && st.deviceId !== deviceId) fail("device", "This passkey is already linked to another device. Ask your admin to reset the device link.", 403);
+          st.deviceId = st.deviceId || deviceId;
+        }
+        st.lastLogin = now();
+        const token = await newSession("student", st.id);
+        await persist();
+        return { token, name: st.name };
+      },
+      logout: async ({ token }) => {
+        if (token) { delete db.sessions[await hmac("sess:" + token)]; await persist(); }
+        return { ok: true };
+      },
+
+      // ---------- student ----------
+      me: async ({ token }) => {
+        const { session, student } = await auth(token);
+        if (session.role === "admin") return { role: "admin" };
+        const pending = Object.values(db.payments).filter((p) => p.sid === student.id && p.status === "pending").length;
+        return { role: "student", ...publicStudent(student), pendingPayments: pending };
+      },
+      catalog: async ({ token }) => {
+        await auth(token);
+        const counts = {};
+        Object.values(db.questions).forEach((q) => { counts[q.chapter] = (counts[q.chapter] || 0) + 1; });
+        return db.subjects.map((s) => ({ ...s, chapters: s.chapters.map((c) => ({ ...c, count: counts[c.id] || 0 })) }));
+      },
+      paymentOptions: async ({ token }) => {
+        await auth(token);
+        return {
+          price: PRICE_RUPEES, demo,
+          razorpay: !!razorpay, razorpayKeyId: razorpay ? razorpay.keyId : null,
+          upiId: db.settings.upiId || "", payeeName: db.settings.payeeName || "", contactPhone: db.settings.contactPhone || "",
+        };
+      },
+      createOrder: async ({ token }) => {
+        const { student } = await auth(token, "student");
+        if (!razorpay) fail("nopay", "Online payment is not set up yet.");
+        const order = await razorpay.createOrder(PRICE_RUPEES * 100, "eh_" + student.id + "_" + rid(4));
+        return { orderId: order.id, amount: PRICE_RUPEES * 100, keyId: razorpay.keyId, name: student.name };
+      },
+      verifyPayment: async ({ token, orderId, paymentId, signature }) => {
+        const { student } = await auth(token, "student");
+        if (!razorpay) fail("nopay", "Online payment is not set up yet.");
+        if (!razorpay.verify(orderId, paymentId, signature)) fail("badsig", "Payment could not be verified. If money was deducted, share the payment ID with your admin.");
+        if (Object.values(db.payments).some((p) => p.paymentId === paymentId)) return { credits: student.credits };
+        await credit(student, "razorpay", { orderId, paymentId });
+        await persist();
+        return { credits: student.credits };
+      },
+      submitUtr: async ({ token, utr }) => {
+        const { student } = await auth(token, "student");
+        const u = String(utr || "").replace(/\s/g, "");
+        if (!/^[0-9]{12}$/.test(u)) fail("utr", "Enter the 12-digit UTR / UPI reference number from your payment app.");
+        if (Object.values(db.payments).some((p) => p.utr === u)) fail("utr", "This UTR has already been submitted.");
+        const id = "pay_" + rid(6);
+        db.payments[id] = { id, sid: student.id, amount: PRICE_RUPEES, method: "upi", status: "pending", utr: u, createdAt: now() };
+        await persist();
+        return { ok: true };
+      },
+      demoPay: async ({ token }) => {
+        if (!demo) fail("forbidden", "Not available.", 403);
+        const { student } = await auth(token, "student");
+        await credit(student, "demo", {});
+        await persist();
+        return { credits: student.credits };
+      },
+      startAttempt: async ({ token, chapters, count, minutesPerQuestion }) => {
+        const { student } = await auth(token, "student");
+        const active = Object.values(db.attempts).find((a) => a.sid === student.id && a.status === "active");
+        if (active) { autoClose(active); if (active.status === "active") fail("active", "Finish or submit your current paper first.", 409); }
+        const idx = chapterIndex();
+        const chs = Array.from(new Set((chapters || []).filter((c) => idx[c])));
+        if (!chs.length) fail("chapters", "Pick at least one chapter.");
+        const n = Number(count);
+        if (!Number.isInteger(n) || n < 1 || n > MAX_QUESTIONS) fail("count", `Choose between 1 and ${MAX_QUESTIONS} questions.`);
+        const pool = Object.values(db.questions).filter((q) => chs.includes(q.chapter));
+        if (pool.length < n) fail("count", `Only ${pool.length} questions are available in your selection.`);
+        if (student.credits < 1) fail("credits", "Pay ₹10 to start this paper.", 402);
+        const picked = shuffle(pool).slice(0, n);
+        const mpq = [0, 1.5, 3].includes(Number(minutesPerQuestion)) ? Number(minutesPerQuestion) : 0;
+        const id = "att_" + rid(6);
+        const t = now();
+        const snapshot = {};
+        picked.forEach((q) => { snapshot[q.id] = q; });
+        db.attempts[id] = {
+          id, sid: student.id, createdAt: t, status: "active", chapters: chs, qids: picked.map((q) => q.id), snapshot,
+          answers: {}, marked: {}, timeLimitSec: mpq ? Math.round(n * mpq * 60) : 0, deadline: mpq ? t + n * mpq * 60e3 : null,
+        };
+        student.credits -= 1;
+        await persist();
+        return attemptView(db.attempts[id]);
+      },
+      saveProgress: async ({ token, id, answers, marked }) => {
+        const { student } = await auth(token, "student");
+        const at = db.attempts[id];
+        if (!at || at.sid !== student.id) fail("notfound", "Paper not found.", 404);
+        autoClose(at);
+        if (at.status !== "active") return { status: at.status };
+        at.answers = cleanAnswers(at, answers); at.marked = marked && typeof marked === "object" ? marked : {};
+        await persist();
+        return { status: "active" };
+      },
+      submitAttempt: async ({ token, id, answers, marked }) => {
+        const { student } = await auth(token, "student");
+        const at = db.attempts[id];
+        if (!at || at.sid !== student.id) fail("notfound", "Paper not found.", 404);
+        if (at.status === "active") {
+          const late = at.deadline && now() > at.deadline + 60e3;
+          if (!late) { at.answers = cleanAnswers(at, answers); at.marked = marked && typeof marked === "object" ? marked : {}; }
+          finishAttempt(at);
+          await persist();
+        }
+        return attemptView(at, true);
+      },
+      getAttempt: async ({ token, id }) => {
+        const { student } = await auth(token, "student");
+        const at = db.attempts[id];
+        if (!at || at.sid !== student.id) fail("notfound", "Paper not found.", 404);
+        const before = at.status; autoClose(at); if (before !== at.status) await persist();
+        return attemptView(at, true);
+      },
+      listAttempts: async ({ token }) => {
+        const { student } = await auth(token, "student");
+        let changed = false;
+        const list = Object.values(db.attempts).filter((a) => a.sid === student.id)
+          .map((a) => { const s = a.status; autoClose(a); if (s !== a.status) changed = true; return a; })
+          .sort((a, b) => b.createdAt - a.createdAt)
+          .map((a) => ({ id: a.id, status: a.status, createdAt: a.createdAt, count: a.qids.length, score: a.score ?? null, correct: a.correct ?? null, wrong: a.wrong ?? null, chapters: a.chapters }));
+        if (changed) await persist();
+        return list;
+      },
+
+      // ---------- admin ----------
+      adminOverview: async ({ token }) => {
+        await auth(token, "admin");
+        const pays = Object.values(db.payments);
+        return {
+          students: Object.keys(db.students).length,
+          activeStudents: Object.values(db.students).filter((s) => s.active).length,
+          questions: Object.keys(db.questions).length,
+          attempts: Object.values(db.attempts).filter((a) => a.status === "submitted").length,
+          revenue: pays.filter((p) => p.status === "approved" && p.method !== "demo" && p.method !== "grant").reduce((s, p) => s + p.amount, 0),
+          pendingPayments: pays.filter((p) => p.status === "pending").length,
+        };
+      },
+      listStudents: async ({ token }) => {
+        await auth(token, "admin");
+        return Object.values(db.students).sort((a, b) => b.createdAt - a.createdAt).map(publicStudent);
+      },
+      createStudent: async ({ token, name, contact, credits }) => {
+        await auth(token, "admin");
+        const nm = String(name || "").trim();
+        if (!nm) fail("name", "Enter the student's name.");
+        const passkey = makePasskey();
+        const id = "stu_" + rid(6);
+        const c = Math.max(0, Math.min(100, parseInt(credits, 10) || 0));
+        db.students[id] = {
+          id, name: nm.slice(0, 80), contact: String(contact || "").trim().slice(0, 120), credits: c, active: true,
+          keyHash: await hmac("pk:" + normKey(passkey)), keyHint: passkey.slice(-4), deviceId: null, createdAt: now(),
+        };
+        await persist();
+        return { student: publicStudent(db.students[id]), passkey };
+      },
+      updateStudent: async ({ token, id, active, name, contact }) => {
+        await auth(token, "admin");
+        const st = db.students[id] || fail("notfound", "Student not found.", 404);
+        if (typeof active === "boolean") st.active = active;
+        if (name !== undefined && String(name).trim()) st.name = String(name).trim().slice(0, 80);
+        if (contact !== undefined) st.contact = String(contact).trim().slice(0, 120);
+        if (active === false) for (const [k, s] of Object.entries(db.sessions)) if (s.sid === id) delete db.sessions[k];
+        await persist();
+        return publicStudent(st);
+      },
+      resetDevice: async ({ token, id }) => {
+        await auth(token, "admin");
+        const st = db.students[id] || fail("notfound", "Student not found.", 404);
+        st.deviceId = null;
+        for (const [k, s] of Object.entries(db.sessions)) if (s.sid === id) delete db.sessions[k];
+        await persist();
+        return publicStudent(st);
+      },
+      regenerateKey: async ({ token, id }) => {
+        await auth(token, "admin");
+        const st = db.students[id] || fail("notfound", "Student not found.", 404);
+        const passkey = makePasskey();
+        st.keyHash = await hmac("pk:" + normKey(passkey)); st.keyHint = passkey.slice(-4); st.deviceId = null;
+        for (const [k, s] of Object.entries(db.sessions)) if (s.sid === id) delete db.sessions[k];
+        await persist();
+        return { student: publicStudent(st), passkey };
+      },
+      addCredits: async ({ token, id, amount }) => {
+        await auth(token, "admin");
+        const st = db.students[id] || fail("notfound", "Student not found.", 404);
+        const n = parseInt(amount, 10);
+        if (!n || n < -st.credits || n > 100) fail("amount", "Enter a number of attempts between 1 and 100.");
+        st.credits += n;
+        await persist();
+        return publicStudent(st);
+      },
+      deleteStudent: async ({ token, id }) => {
+        await auth(token, "admin");
+        if (!db.students[id]) fail("notfound", "Student not found.", 404);
+        delete db.students[id];
+        for (const [k, s] of Object.entries(db.sessions)) if (s.sid === id) delete db.sessions[k];
+        await persist();
+        return { ok: true };
+      },
+      studentAttempts: async ({ token, id }) => {
+        await auth(token, "admin");
+        return Object.values(db.attempts).filter((a) => a.sid === id).sort((a, b) => b.createdAt - a.createdAt)
+          .map((a) => ({ id: a.id, status: a.status, createdAt: a.createdAt, count: a.qids.length, score: a.score ?? null }));
+      },
+      listPayments: async ({ token }) => {
+        await auth(token, "admin");
+        return Object.values(db.payments).filter((p) => p.method !== "grant").sort((a, b) => b.createdAt - a.createdAt).slice(0, 300)
+          .map((p) => ({ ...p, studentName: (db.students[p.sid] || {}).name || "(deleted)" }));
+      },
+      reviewPayment: async ({ token, id, approve }) => {
+        await auth(token, "admin");
+        const p = db.payments[id] || fail("notfound", "Payment not found.", 404);
+        if (p.status !== "pending") fail("done", "This payment was already reviewed.");
+        p.status = approve ? "approved" : "rejected"; p.reviewedAt = now();
+        if (approve && db.students[p.sid]) db.students[p.sid].credits += 1;
+        await persist();
+        return p;
+      },
+      listQuestions: async ({ token }) => {
+        await auth(token, "admin");
+        return Object.values(db.questions).sort((a, b) => (a.chapter + a.id).localeCompare(b.chapter + b.id));
+      },
+      saveQuestion: async ({ token, question }) => {
+        await auth(token, "admin");
+        const q = { ...question, answer: Number(question && question.answer) };
+        const errs = validateQuestion(q);
+        if (errs.length) fail("invalid", "Fix this question: " + errs.join("; ") + ".");
+        if (!q.id || !db.questions[q.id]) q.id = "q" + String(++db.seq).padStart(4, "0") + rid(2);
+        db.questions[q.id] = { id: q.id, subject: q.subject, chapter: q.chapter, source: String(q.source || "").slice(0, 60), q: q.q, options: q.options.map(String), answer: q.answer, solution: q.solution };
+        await persist();
+        return db.questions[q.id];
+      },
+      deleteQuestion: async ({ token, id }) => {
+        await auth(token, "admin");
+        delete db.questions[id];
+        await persist();
+        return { ok: true };
+      },
+      importQuestions: async ({ token, questions }) => {
+        await auth(token, "admin");
+        if (!Array.isArray(questions)) fail("invalid", "Paste a JSON array of questions.");
+        const problems = []; let added = 0;
+        questions.forEach((raw, i) => {
+          const q = { ...raw };
+          if (typeof q.answer === "string") q.answer = "abcd".indexOf(q.answer.trim().toLowerCase());
+          const errs = validateQuestion(q);
+          if (errs.length) { problems.push(`#${i + 1}: ${errs.join("; ")}`); return; }
+          const id = "q" + String(++db.seq).padStart(4, "0") + rid(2);
+          db.questions[id] = { id, subject: q.subject, chapter: q.chapter, source: String(q.source || "").slice(0, 60), q: q.q, options: q.options.map(String), answer: q.answer, solution: q.solution };
+          added++;
+        });
+        if (added) await persist();
+        return { added, problems: problems.slice(0, 50), rejected: problems.length };
+      },
+      getSettings: async ({ token }) => {
+        await auth(token, "admin");
+        const { adminKeyHash, ...rest } = db.settings;
+        return { ...rest, razorpay: !!razorpay, demo };
+      },
+      updateSettings: async ({ token, upiId, payeeName, bindDevice, negative, contactPhone, website }) => {
+        await auth(token, "admin");
+        if (upiId !== undefined) {
+          const u = String(upiId).trim();
+          if (u && !/^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/.test(u)) fail("upi", "Enter a UPI ID like name@okaxis.");
+          db.settings.upiId = u;
+        }
+        if (payeeName !== undefined) db.settings.payeeName = String(payeeName).trim().slice(0, 60);
+        if (contactPhone !== undefined) {
+          const ph = String(contactPhone).replace(/[\s-]/g, "");
+          if (ph && !/^\+?[0-9]{10,13}$/.test(ph)) fail("phone", "Enter a phone number like 8005882710.");
+          db.settings.contactPhone = ph;
+        }
+        if (website !== undefined) {
+          const w = String(website).trim();
+          if (w && !/^https:\/\/[^\s"'<>]+$/.test(w)) fail("website", "Enter a website address starting with https://");
+          db.settings.website = w.slice(0, 200);
+        }
+        if (typeof bindDevice === "boolean") db.settings.bindDevice = bindDevice;
+        if (negative !== undefined && [0, 0.25, 1 / 3].some((v) => Math.abs(v - Number(negative)) < 1e-6)) db.settings.negative = Number(negative);
+        await persist();
+        const { adminKeyHash, ...rest } = db.settings;
+        return rest;
+      },
+    };
+
+    function cleanAnswers(at, answers) {
+      const out = {};
+      if (answers && typeof answers === "object") at.qids.forEach((id) => {
+        const v = answers[id];
+        if (Number.isInteger(v) && v >= 0 && v <= 3) out[id] = v;
+      });
+      return out;
+    }
+
+    return {
+      ops: Object.keys(ops),
+      call(op, args) {
+        if (!Object.prototype.hasOwnProperty.call(ops, op)) return Promise.reject(new AppError("noop", "Unknown action.", 404));
+        return run(() => ops[op](args || {}));
+      },
+      setAdminKeyHash: (h) => run(async () => { db.settings.adminKeyHash = h; await persist(); }),
+      ensureSubjects: (subjects) => run(async () => { if (!db.subjects.length) { db.subjects = subjects; await persist(); } }),
+    };
+  }
+
+  return { createCore, emptyDb, AppError, PRICE_RUPEES, MAX_QUESTIONS };
+});
+</script>
+<script>window.EH_SEED = {"subjects": [{"code": "AMP", "name": "Atomic & Molecular Physics", "chapters": [{"id": "AMP-1", "name": "Bohr's atomic model"}, {"id": "AMP-2", "name": "Vector atomic model & fine structure"}, {"id": "AMP-3", "name": "Zeeman effect & hyperfine structure"}, {"id": "AMP-4", "name": "Rotational spectroscopy"}, {"id": "AMP-5", "name": "Vibrational & rotational-vibrational spectroscopy"}, {"id": "AMP-6", "name": "Raman spectroscopy"}, {"id": "AMP-7", "name": "NMR, ESR & electronic spectra"}, {"id": "AMP-8", "name": "Lasers & line width"}, {"id": "AMP-9", "name": "Miscellaneous"}]}, {"code": "CM", "name": "Classical Mechanics", "chapters": [{"id": "CM-1", "name": "Newtonian mechanics"}, {"id": "CM-2", "name": "Lagrangian"}, {"id": "CM-3", "name": "Hamiltonian dynamics"}, {"id": "CM-4", "name": "Canonical transformations"}, {"id": "CM-5", "name": "Phase-space trajectories"}, {"id": "CM-6", "name": "Small oscillations"}, {"id": "CM-7", "name": "Rigid body dynamics"}, {"id": "CM-8", "name": "Rotating frames"}, {"id": "CM-9", "name": "Action-angle variables"}, {"id": "CM-10", "name": "Special relativity"}, {"id": "CM-11", "name": "Central force"}, {"id": "CM-12", "name": "Miscellaneous"}]}, {"code": "EL", "name": "Electronics", "chapters": [{"id": "EL-1", "name": "Op-amp"}, {"id": "EL-2", "name": "Network theory & circuit analysis"}, {"id": "EL-3", "name": "Diodes"}, {"id": "EL-4", "name": "Bipolar junction transistor"}, {"id": "EL-5", "name": "MOSFET & JFET"}, {"id": "EL-6", "name": "Semiconductor devices"}, {"id": "EL-7", "name": "Transient circuits"}, {"id": "EL-8", "name": "ADC & DAC"}, {"id": "EL-9", "name": "Instrument-based problems"}, {"id": "EL-10", "name": "Wave shaping"}, {"id": "EL-11", "name": "Modulation"}, {"id": "EL-12", "name": "Oscillators"}, {"id": "EL-13", "name": "Boolean algebra"}, {"id": "EL-14", "name": "Logic gates"}, {"id": "EL-15", "name": "Sequential circuits"}, {"id": "EL-16", "name": "Combinational circuits"}, {"id": "EL-17", "name": "Number systems"}]}, {"code": "EMT", "name": "Electromagnetic Theory", "chapters": [{"id": "EMT-1", "name": "Charge, force, field & flux"}, {"id": "EMT-2", "name": "Electric potential & conductors"}, {"id": "EMT-3", "name": "Laplace & Poisson equations, dielectrics"}, {"id": "EMT-4", "name": "Multipole expansion"}, {"id": "EMT-5", "name": "Magnetic field & trajectories"}, {"id": "EMT-6", "name": "Vector potential & magnetic materials"}, {"id": "EMT-7", "name": "EMF & displacement current"}, {"id": "EMT-8", "name": "Maxwell's equations & waves in matter"}, {"id": "EMT-9", "name": "Poynting vector & radiation"}, {"id": "EMT-10", "name": "Time-varying potentials"}, {"id": "EMT-11", "name": "Relativistic electrodynamics"}, {"id": "EMT-12", "name": "Waveguides & transmission lines"}, {"id": "EMT-13", "name": "Miscellaneous"}, {"id": "EMT-14", "name": "Optics"}]}, {"code": "MMP", "name": "Mathematical Physics", "chapters": [{"id": "MMP-1", "name": "Complex analysis"}, {"id": "MMP-2", "name": "Fourier transform"}, {"id": "MMP-3", "name": "Group theory"}, {"id": "MMP-4", "name": "Dirac delta function"}, {"id": "MMP-5", "name": "Differential equations"}, {"id": "MMP-6", "name": "Fourier series"}, {"id": "MMP-7", "name": "Laplace transform"}, {"id": "MMP-8", "name": "Matrices"}, {"id": "MMP-9", "name": "Numerical analysis"}, {"id": "MMP-10", "name": "Probability"}, {"id": "MMP-11", "name": "Vector algebra"}, {"id": "MMP-12", "name": "Error analysis"}, {"id": "MMP-13", "name": "Miscellaneous"}]}, {"code": "NP", "name": "Nuclear & Particle Physics", "chapters": [{"id": "NP-1", "name": "Nuclear ground-state properties"}, {"id": "NP-2", "name": "Nuclear force"}, {"id": "NP-3", "name": "Nuclear models"}, {"id": "NP-4", "name": "Deuteron"}, {"id": "NP-5", "name": "Radioactive decays"}, {"id": "NP-6", "name": "Radioactivity"}, {"id": "NP-7", "name": "Nuclear reactions"}, {"id": "NP-8", "name": "Nuclear detectors"}, {"id": "NP-9", "name": "Particle physics"}, {"id": "NP-10", "name": "Miscellaneous"}]}, {"code": "QM", "name": "Quantum Mechanics", "chapters": [{"id": "QM-1", "name": "1D potentials"}, {"id": "QM-2", "name": "Angular momentum"}, {"id": "QM-3", "name": "Harmonic oscillator"}, {"id": "QM-4", "name": "Hydrogen atom"}, {"id": "QM-5", "name": "Operator algebra"}, {"id": "QM-6", "name": "Perturbation theory"}, {"id": "QM-7", "name": "Spin"}, {"id": "QM-8", "name": "Approximation methods"}, {"id": "QM-9", "name": "Identical particles"}, {"id": "QM-10", "name": "Scattering theory"}]}, {"code": "SSP", "name": "Solid State Physics", "chapters": [{"id": "SSP-1", "name": "Crystallography"}, {"id": "SSP-2", "name": "Bonding in solids"}, {"id": "SSP-3", "name": "Lattice vibrations"}, {"id": "SSP-4", "name": "Specific heat of solids"}, {"id": "SSP-5", "name": "Density of states"}, {"id": "SSP-6", "name": "Free electron theory"}, {"id": "SSP-7", "name": "Band theory"}, {"id": "SSP-8", "name": "Phonon interactions"}, {"id": "SSP-9", "name": "Semiconductor physics"}, {"id": "SSP-10", "name": "Hall effect"}, {"id": "SSP-11", "name": "Magnetic properties"}, {"id": "SSP-12", "name": "Superconductivity"}, {"id": "SSP-13", "name": "Crystal defects"}, {"id": "SSP-14", "name": "X-rays"}, {"id": "SSP-15", "name": "Experimental techniques"}]}, {"code": "TSM", "name": "Thermodynamics & Statistical Mechanics", "chapters": [{"id": "TSM-1", "name": "Laws of thermodynamics"}, {"id": "TSM-2", "name": "Kinetic theory of gases"}, {"id": "TSM-3", "name": "Phase transitions"}, {"id": "TSM-4", "name": "Thermodynamic potentials"}, {"id": "TSM-5", "name": "Conduction of heat"}, {"id": "TSM-6", "name": "Calorimetry"}, {"id": "TSM-7", "name": "Microstates"}, {"id": "TSM-8", "name": "Ensemble theory"}, {"id": "TSM-9", "name": "Statistical distributions"}, {"id": "TSM-10", "name": "Ideal gas"}, {"id": "TSM-11", "name": "Bose-Einstein condensation"}, {"id": "TSM-12", "name": "Ising model"}, {"id": "TSM-13", "name": "Black-body radiation"}, {"id": "TSM-14", "name": "Random walk"}, {"id": "TSM-15", "name": "Experiment-based problems"}]}], "questions": [{"subject": "AMP", "chapter": "AMP-1", "source": "CSIR-NET Dec 2011", "q": "Given that the ground-state energy of the hydrogen atom is \\(-13.6\\) eV, the ground-state energy of positronium (a bound state of an electron and a positron) is", "options": ["\\(6.8\\) eV", "\\(-6.8\\) eV", "\\(-13.6\\) eV", "\\(13.6\\) eV"], "answer": 1, "solution": "Bohr energies scale with the reduced mass: \\(E_1 = -13.6\\,(\\mu/m_e)\\) eV. For positronium \\(\\mu = m_e m_e/(2m_e) = m_e/2\\), so \\(E_1 = -6.8\\) eV.", "id": "q0001"}, {"subject": "AMP", "chapter": "AMP-1", "source": "CSIR-NET June 2013", "q": "A muon \\((\\mu^-)\\), about 200 times heavier than an electron, is trapped by a proton to form a hydrogen-like atom. The longest wavelength of the Lyman-like series of this atom is", "options": ["\\(5.62\\,\\text{Å}\\)", "\\(6.67\\,\\text{Å}\\)", "\\(3.75\\,\\text{Å}\\)", "\\(13.3\\,\\text{Å}\\)"], "answer": 1, "solution": "Wavelengths scale as \\(1/\\mu\\). Reduced mass \\(\\mu = \\frac{200\\times1836}{2036}m_e \\approx 180\\,m_e\\). Lyman-\\(\\alpha\\) of H is \\(1216\\,\\text{Å}\\), so \\(\\lambda \\approx 1216/180 \\approx 6.7\\,\\text{Å}\\): option (b).", "id": "q0002"}, {"subject": "AMP", "chapter": "AMP-1", "source": "CSIR-NET June 2018", "q": "A photon of energy 115.62 keV ionizes a K-shell electron of a Be atom. An L-shell electron fills the vacancy and emits a 109.2 keV photon. If the L-shell ionization potential is 6.4 keV, the kinetic energy of the ionized electron is", "options": ["6.42 keV", "12.82 keV", "20 eV", "32 eV"], "answer": 2, "solution": "K-shell binding energy \\(= E_{K\\to L\\ \\text{photon}} + E_L = 109.2 + 6.4 = 115.6\\) keV. Kinetic energy \\(= 115.62 - 115.6 = 0.02\\) keV \\(= 20\\) eV.", "id": "q0003"}, {"subject": "AMP", "chapter": "AMP-1", "source": "CSIR-NET June 2019", "q": "An exciton in a semiconductor has electron and hole effective masses \\(0.1m_e\\) and \\(0.5m_e\\); the dielectric constant is 10. Treating it as hydrogen-like, its binding energy in units of the Rydberg constant is closest to", "options": ["\\(2\\times10^{-3}\\)", "\\(2\\times10^{-4}\\)", "\\(8\\times10^{-4}\\)", "\\(3\\times10^{-3}\\)"], "answer": 2, "solution": "\\(E_B = R\\,\\dfrac{\\mu/m_e}{\\varepsilon_r^2}\\). \\(\\mu = \\frac{0.1\\times0.5}{0.6}m_e = 0.0833\\,m_e\\). So \\(E_B = 0.0833/100\\,R \\approx 8.3\\times10^{-4}R\\).", "id": "q0004"}, {"subject": "AMP", "chapter": "AMP-1", "source": "CSIR-NET Dec 2019", "q": "A negative muon (mass \\(\\approx 200\\,m_e\\)) replaces an electron in a Li atom. The lowest ionization energy of the muonic Li atom is approximately", "options": ["the same as that of He", "the same as that of normal Li", "200 times larger than that of normal Li", "the same as that of normal Be"], "answer": 0, "solution": "The muon's orbit is ~200 times smaller than the electron's, so it sits deep inside and screens one unit of nuclear charge. The two remaining electrons see an effective charge \\(+2e\\): the outer structure is that of He, so the lowest ionization energy is close to helium's.", "id": "q0005"}, {"subject": "AMP", "chapter": "AMP-1", "source": "CSIR-NET June 2022", "q": "In H-atom absorption, the ground to first-excited transition frequency is \\(\\nu_H\\). For a bound state of a positive muon and an electron it is \\(\\nu_\\mu\\). With \\(m_\\mu = 10^{-28}\\) kg, \\(m_e = 10^{-30}\\) kg and \\(m_p \\gg m_e, m_\\mu\\), the value of \\((\\nu_\\mu-\\nu_H)/\\nu_H\\) is", "options": ["0.001", "\\(-0.001\\)", "\\(-0.01\\)", "0.01"], "answer": 2, "solution": "\\(\\nu \\propto \\mu\\). For H, \\(\\mu \\approx m_e\\). For muonium, \\(\\mu = \\dfrac{m_e}{1+m_e/m_\\mu} = \\dfrac{m_e}{1.01}\\). So \\((\\nu_\\mu-\\nu_H)/\\nu_H = 1/1.01 - 1 \\approx -0.01\\).", "id": "q0006"}, {"subject": "AMP", "chapter": "AMP-1", "source": "GATE 2002", "q": "If the wavelength of the first line of the Balmer series of hydrogen is \\(\\lambda\\), the wavelength of the first line of the Lyman series is", "options": ["\\(\\frac{27}{5}\\lambda\\)", "\\(\\frac{5}{27}\\lambda\\)", "\\(\\frac{32}{27}\\lambda\\)", "\\(\\frac{27}{32}\\lambda\\)"], "answer": 1, "solution": "\\(1/\\lambda_B = R(1/4-1/9) = 5R/36\\); \\(1/\\lambda_L = R(1-1/4) = 3R/4\\). So \\(\\lambda_L/\\lambda_B = (5/36)/(3/4) = 5/27\\).", "id": "q0007"}, {"subject": "AMP", "chapter": "AMP-1", "source": "GATE 2017", "q": "The electronic ground-state energy of the hydrogen atom is \\(-13.6\\) eV. The highest possible electronic energy eigenstate has an energy equal to", "options": ["0", "1 eV", "\\(+13.6\\) eV", "\\(\\infty\\)"], "answer": 0, "solution": "Bound states have \\(E_n = -13.6/n^2\\) eV, which approach 0 from below as \\(n\\to\\infty\\). The highest bound eigenstate energy is 0 (the ionization threshold).", "id": "q0008"}, {"subject": "CM", "chapter": "CM-1", "source": "CSIR-NET June 2011", "q": "\\(g\\) on Earth is about 2.6 times that on Mars, and Mars' radius is about half of Earth's. The ratio of the escape velocity on Earth to that on Mars is approximately", "options": ["1.1", "1.3", "2.3", "5.2"], "answer": 2, "solution": "\\(v_e = \\sqrt{2gR}\\). Ratio \\(= \\sqrt{(g_E/g_M)(R_E/R_M)} = \\sqrt{2.6\\times2} = \\sqrt{5.2} \\approx 2.3\\).", "id": "q0009"}, {"subject": "CM", "chapter": "CM-10", "source": "CSIR-NET Dec 2011", "q": "A constant force \\(F\\) acts on a relativistic particle of rest mass \\(m\\) starting from rest at \\(t=0\\). Its speed after time \\(t\\) is", "options": ["\\(Ft/m\\)", "\\(c\\tanh(Ft/mc)\\)", "\\(c(1-e^{-Ft/mc})\\)", "\\(\\dfrac{Fct}{\\sqrt{F^2t^2+m^2c^2}}\\)"], "answer": 3, "solution": "\\(dp/dt = F \\Rightarrow p = Ft\\). With \\(v = \\dfrac{pc^2}{E} = \\dfrac{pc}{\\sqrt{p^2+m^2c^2}}\\), we get \\(v = \\dfrac{Fct}{\\sqrt{F^2t^2+m^2c^2}}\\), which tends to \\(c\\) for large \\(t\\).", "id": "q0010"}, {"subject": "CM", "chapter": "CM-7", "source": "CSIR-NET Dec 2011", "q": "An annulus of mass \\(M\\), uniform density, with inner radius \\(a\\) and outer radius \\(b\\). Its moment of inertia about the symmetry axis perpendicular to its plane is", "options": ["\\(\\frac12 M\\dfrac{b^4+a^4}{b^2-a^2}\\)", "\\(\\frac12 M\\pi(b^2-a^2)\\)", "\\(\\frac12 M(b^2-a^2)\\)", "\\(\\frac12 M(b^2+a^2)\\)"], "answer": 3, "solution": "\\(I = \\int_a^b r^2\\,\\sigma\\,2\\pi r\\,dr = \\frac{\\pi\\sigma}{2}(b^4-a^4)\\) with \\(\\sigma = M/\\pi(b^2-a^2)\\). Hence \\(I = \\frac12 M(b^2+a^2)\\).", "id": "q0011"}, {"subject": "CM", "chapter": "CM-7", "source": "CSIR-NET June 2013", "q": "The number of degrees of freedom of a rigid body in \\(d\\) space dimensions is", "options": ["\\(2d\\)", "6", "\\(d(d+1)/2\\)", "\\(d!\\)"], "answer": 2, "solution": "\\(d\\) translations plus \\(\\binom{d}{2} = d(d-1)/2\\) independent rotation planes. Total \\(= d + d(d-1)/2 = d(d+1)/2\\) (gives 6 for \\(d=3\\)).", "id": "q0012"}, {"subject": "CM", "chapter": "CM-1", "source": "CSIR-NET Dec 2013", "q": "A ring of mass \\(m\\) and radius \\(R\\) rolls without slipping down an incline from rest, its centre initially at height \\(h\\). Its angular velocity on reaching the base is", "options": ["\\(\\sqrt{g/(h-R)}\\,\\tan\\theta\\)", "\\(\\sqrt{g/(h-R)}\\)", "\\(\\sqrt{g(h-R)/R^2}\\)", "\\(\\sqrt{2g/(h-R)}\\)"], "answer": 2, "solution": "The centre falls from \\(h\\) to \\(R\\). Energy: \\(mg(h-R) = \\frac12mv^2 + \\frac12(mR^2)\\omega^2 = mv^2\\) (rolling, \\(v=\\omega R\\)). So \\(v = \\sqrt{g(h-R)}\\) and \\(\\omega = \\sqrt{g(h-R)/R^2}\\).", "id": "q0013"}, {"subject": "CM", "chapter": "CM-1", "source": "CSIR-NET June 2015", "q": "A particle moves on the ellipse \\(x^2+4y^2 = 8\\). At \\((2,1)\\) the \\(x\\)-component of its velocity is 6. The \\(y\\)-component of its velocity is", "options": ["\\(-3\\)", "\\(-2\\)", "1", "4"], "answer": 0, "solution": "Differentiate the constraint: \\(2x\\dot x + 8y\\dot y = 0\\). At (2,1): \\(2(2)(6) + 8(1)\\dot y = 0 \\Rightarrow \\dot y = -3\\).", "id": "q0014"}, {"subject": "CM", "chapter": "CM-1", "source": "CSIR-NET June 2016", "q": "A ball dropped from rest from 5 m has coefficient of restitution 0.9. Its speed just before it hits the floor the second time is approximately (\\(g = 9.8\\) m/s\\(^2\\))", "options": ["9.80 m/s", "9.10 m/s", "8.91 m/s", "7.02 m/s"], "answer": 2, "solution": "First impact speed \\(v_1 = \\sqrt{2gh} = \\sqrt{98} = 9.90\\) m/s. It rebounds with \\(0.9v_1 = 8.91\\) m/s and, neglecting air drag, returns to the floor with the same speed: 8.91 m/s.", "id": "q0015"}, {"subject": "CM", "chapter": "CM-1", "source": "CSIR-NET Dec 2016", "q": "A ball of mass 10 kg is dropped from rest and feels a drag \\(-\\gamma v\\) with \\(\\gamma = 10\\) kg/s, \\(g \\approx 10\\) m/s\\(^2\\). The distance (in m) travelled in time \\(t\\) (s) is", "options": ["\\(10(t+1-e^{-t})\\)", "\\(10(t-1+e^{-t})\\)", "\\(5t^2-(1-e^{t})\\)", "\\(5t^2\\)"], "answer": 1, "solution": "\\(m\\dot v = mg - \\gamma v \\Rightarrow \\dot v = 10 - v\\), so \\(v = 10(1-e^{-t})\\). Integrating with \\(x(0)=0\\): \\(x = 10(t - 1 + e^{-t})\\).", "id": "q0016"}, {"subject": "CM", "chapter": "CM-1", "source": "CSIR-NET Dec 2014", "q": "Earth's radius is about 6400 km. The height \\(h\\) at which gravitational acceleration differs from its surface value by about 1% is", "options": ["64 km", "48 km", "32 km", "16 km"], "answer": 2, "solution": "For \\(h \\ll R\\): \\(g(h) \\approx g(1-2h/R)\\). Setting \\(2h/R = 0.01\\) gives \\(h = 0.005R = 32\\) km.", "id": "q0017"}, {"subject": "CM", "chapter": "CM-2", "source": "CSIR-NET June 2011", "q": "For \\(L = \\frac12mv^2 + e\\vec A\\cdot\\vec v - e\\phi\\) (charge in EM fields), which statement is correct?", "options": ["The canonical momentum is \\(\\vec p = m\\vec v\\)", "\\(H = \\frac{p^2}{2m} + \\frac{e}{m}\\vec A\\cdot\\vec p + e\\phi\\)", "\\(L\\) is unchanged under a gauge transformation", "Under a gauge transformation, \\(L\\) changes by a total time derivative of a function of \\(\\vec r\\) and \\(t\\)"], "answer": 3, "solution": "Under \\(\\vec A\\to\\vec A+\\nabla\\chi\\), \\(\\phi\\to\\phi-\\partial_t\\chi\\): \\(L \\to L + e(\\vec v\\cdot\\nabla\\chi + \\partial_t\\chi) = L + e\\,\\dfrac{d\\chi}{dt}\\). Equations of motion are unchanged. (Canonical momentum is \\(m\\vec v + e\\vec A\\).)", "id": "q0018"}, {"subject": "CM", "chapter": "CM-2", "source": "CSIR-NET Dec 2012", "q": "Three equal masses are joined in a line by two identical springs of constant \\(k\\). With displacements \\(x_1, x_2, x_3\\), the potential energy is", "options": ["\\(\\frac12k(x_1^2+x_2^2+x_3^2)\\)", "\\(\\frac12k[x_1^2+x_2^2+x_3^2-x_2(x_1+x_3)]\\)", "\\(\\frac12k[x_1^2+2x_2^2+x_3^2+2x_2(x_1+x_3)]\\)", "\\(\\frac12k[x_1^2+2x_2^2+x_3^2-2x_2(x_1+x_3)]\\)"], "answer": 3, "solution": "\\(V = \\frac12k(x_2-x_1)^2 + \\frac12k(x_3-x_2)^2 = \\frac12k[x_1^2+2x_2^2+x_3^2-2x_2(x_1+x_3)]\\).", "id": "q0019"}, {"subject": "CM", "chapter": "CM-10", "source": "CSIR-NET June 2012", "q": "Two events separated by \\(9\\times10^9\\) m are simultaneous in one inertial frame. In a frame moving at \\(0.8c\\) along the separation, the time interval between them is", "options": ["60 s", "40 s", "20 s", "0 s"], "answer": 1, "solution": "\\(\\Delta t' = \\gamma(\\Delta t - v\\Delta x/c^2) \\), with \\(\\Delta t = 0\\), \\(\\gamma = 5/3\\): \\(|\\Delta t'| = \\frac53\\times0.8\\times\\frac{9\\times10^9}{3\\times10^8} = \\frac53\\times0.8\\times30 = 40\\) s.", "id": "q0020"}, {"subject": "CM", "chapter": "CM-10", "source": "CSIR-NET Dec 2012", "q": "For a free particle of rest mass \\(m\\) with speed \\(v\\), momentum \\(p\\) and energy \\(E\\):", "options": ["\\(dE/dp\\) = constant", "\\(p = mv\\)", "\\(v = \\dfrac{cp}{\\sqrt{p^2+m^2c^2}}\\)", "\\(E = mc^2\\)"], "answer": 2, "solution": "\\(E = \\sqrt{p^2c^2+m^2c^4}\\) and \\(v = dE/dp = pc^2/E = \\dfrac{cp}{\\sqrt{p^2+m^2c^2}}\\). The others hold only at rest or non-relativistically.", "id": "q0021"}, {"subject": "CM", "chapter": "CM-11", "source": "CSIR-NET Dec 2011", "q": "Two particles of equal mass move in circular orbits in \\(V(r) = \\frac12kr^2\\). If \\(\\ell_1/\\ell_2 = 2\\), then \\(r_1/r_2\\) is", "options": ["\\(\\sqrt2\\)", "\\(1/\\sqrt2\\)", "2", "1/2"], "answer": 0, "solution": "Circular orbit: \\(\\ell^2/(mr^3) = kr \\Rightarrow \\ell^2 = mkr^4 \\Rightarrow \\ell \\propto r^2\\). So \\(r_1/r_2 = \\sqrt{\\ell_1/\\ell_2} = \\sqrt2\\).", "id": "q0022"}, {"subject": "CM", "chapter": "CM-11", "source": "CSIR-NET June 2013", "q": "A planet of mass \\(m\\) and angular momentum \\(L\\) moves in a circular orbit in \\(V(r) = -k/r\\). If slightly perturbed radially, the angular frequency of radial oscillations is", "options": ["\\(mk^2/\\sqrt2L^3\\)", "\\(mk^2/L^3\\)", "\\(\\sqrt2\\,mk^2/L^3\\)", "\\(\\sqrt3\\,mk^2/L^3\\)"], "answer": 1, "solution": "\\(V_\\text{eff} = -k/r + L^2/2mr^2\\); minimum at \\(r_0 = L^2/mk\\). \\(\\omega_r^2 = V''_\\text{eff}(r_0)/m = k/(mr_0^3)\\), giving \\(\\omega_r = mk^2/L^3\\), equal to the orbital frequency (closed Kepler orbits).", "id": "q0023"}, {"subject": "QM", "chapter": "QM-2", "source": "CSIR-NET June 2013", "q": "The un-normalized wavefunction of a particle in a spherically symmetric potential is \\(\\psi(\\vec r) = z f(r)\\). The eigenvalue of \\(\\hat L^2\\) is", "options": ["\\(\\hbar^2/4\\)", "\\(\\hbar^2/2\\)", "\\(\\hbar^2\\)", "\\(2\\hbar^2\\)"], "answer": 3, "solution": "\\(z = r\\cos\\theta \\propto rY_{10}\\), so the angular part is \\(Y_{10}\\) with \\(\\ell = 1\\). \\(L^2 = \\ell(\\ell+1)\\hbar^2 = 2\\hbar^2\\).", "id": "q0024"}, {"subject": "QM", "chapter": "QM-2", "source": "CSIR-NET June 2013", "q": "In the state \\(\\psi = \\frac15[3\\psi_{211} + \\psi_{210} - \\sqrt{15}\\,\\psi_{21-1}]\\), the expectation value of \\(L_x^2 + L_y^2\\) is", "options": ["\\(39\\hbar^2/25\\)", "\\(13\\hbar^2/25\\)", "\\(2\\hbar^2\\)", "\\(26\\hbar^2/25\\)"], "answer": 3, "solution": "\\(\\langle L^2\\rangle = 2\\hbar^2\\) (all \\(\\ell=1\\)). \\(\\langle L_z^2\\rangle = \\frac{9(1)+1(0)+15(1)}{25}\\hbar^2 = \\frac{24}{25}\\hbar^2\\). So \\(\\langle L_x^2+L_y^2\\rangle = 2\\hbar^2 - \\frac{24}{25}\\hbar^2 = \\frac{26}{25}\\hbar^2\\).", "id": "q0025"}, {"subject": "QM", "chapter": "QM-2", "source": "CSIR-NET Dec 2013", "q": "The expectation value of \\(L_z\\) in \\(\\psi = \\frac16[\\psi_{200} + \\sqrt5\\psi_{210} + \\sqrt{10}\\psi_{21-1} + \\sqrt{20}\\psi_{211}]\\) is", "options": ["\\(-\\frac{5}{18}\\hbar\\)", "\\(\\frac56\\hbar\\)", "\\(\\hbar\\)", "\\(\\frac{5}{18}\\hbar\\)"], "answer": 3, "solution": "Probabilities: \\(1/36, 5/36, 10/36, 20/36\\) for \\(m = 0,0,-1,+1\\). \\(\\langle L_z\\rangle = \\frac{-10+20}{36}\\hbar = \\frac{5}{18}\\hbar\\).", "id": "q0026"}, {"subject": "QM", "chapter": "QM-2", "source": "CSIR-NET Dec 2013", "q": "A particle moves in \\(V = x^2 + y^2 + z^2/2\\). Which component(s) of angular momentum are constants of motion?", "options": ["none", "\\(L_x, L_y\\) and \\(L_z\\)", "only \\(L_x\\) and \\(L_y\\)", "only \\(L_z\\)"], "answer": 3, "solution": "\\(V\\) is symmetric only under rotations about the \\(z\\)-axis (it depends on \\(x^2+y^2\\) and \\(z\\)), so only \\(L_z\\) commutes with \\(H\\).", "id": "q0027"}, {"subject": "QM", "chapter": "QM-3", "source": "CSIR-NET Dec 2011", "q": "The energy of the first excited state of a particle in \\(V(x,y) = \\frac12m\\omega^2(x^2+4y^2)\\) is", "options": ["\\(2\\hbar\\omega\\)", "\\(3\\hbar\\omega\\)", "\\(\\frac32\\hbar\\omega\\)", "\\(\\frac52\\hbar\\omega\\)"], "answer": 3, "solution": "\\(\\omega_x = \\omega, \\omega_y = 2\\omega\\). \\(E = (n_x+\\frac12)\\hbar\\omega + (n_y+\\frac12)2\\hbar\\omega\\). Ground: \\(\\frac32\\hbar\\omega\\). Lowest excitation is \\(n_x = 1\\): \\(E = \\frac52\\hbar\\omega\\).", "id": "q0028"}, {"subject": "QM", "chapter": "QM-3", "source": "CSIR-NET Dec 2011", "q": "For a 1D harmonic oscillator, the uncertainty \\(\\Delta p\\) in the state \\(\\frac{1}{\\sqrt2}(|0\\rangle + |1\\rangle)\\) is", "options": ["\\(\\sqrt{\\hbar m\\omega/2}\\)", "\\(\\sqrt{\\hbar m\\omega}/2\\)", "\\(\\sqrt{\\hbar m\\omega}\\)", "\\(\\sqrt{2\\hbar m\\omega}\\)"], "answer": 2, "solution": "\\(\\hat p = i\\sqrt{m\\hbar\\omega/2}(a^\\dagger - a)\\). With real coefficients \\(\\langle p\\rangle = 0\\). \\(\\langle p^2\\rangle = m\\hbar\\omega\\langle n+\\frac12\\rangle = m\\hbar\\omega\\cdot\\frac12(\\frac12+\\frac32) = m\\hbar\\omega\\). So \\(\\Delta p = \\sqrt{\\hbar m\\omega}\\).", "id": "q0029"}, {"subject": "QM", "chapter": "QM-3", "source": "CSIR-NET June 2015", "q": "For \\(V = \\frac12m\\omega^2x^2\\) and \\(\\hat a = \\sqrt{\\frac{m\\omega}{2\\hbar}}\\left(\\hat x + \\frac{i\\hat p}{m\\omega}\\right)\\), the Heisenberg equation gives \\(d\\hat a/dt =\\)", "options": ["\\(\\omega\\hat a\\)", "\\(-i\\omega\\hat a\\)", "\\(\\omega\\hat a^\\dagger\\)", "\\(i\\omega\\hat a^\\dagger\\)"], "answer": 1, "solution": "\\(H = \\hbar\\omega(a^\\dagger a + \\frac12)\\), \\([a, a^\\dagger a] = a\\). So \\(\\dot a = \\frac{i}{\\hbar}[H,a] = \\frac{i}{\\hbar}\\hbar\\omega(-a) = -i\\omega a\\).", "id": "q0030"}, {"subject": "QM", "chapter": "QM-6", "source": "CSIR-NET June 2011", "q": "A perturbation \\(H' = ax\\) is added to the infinite well \\(V = 0\\) for \\(0 \\le x \\le \\pi\\). The first-order correction to the ground-state energy is", "options": ["\\(a\\pi/2\\)", "\\(a\\pi\\)", "\\(a\\pi/4\\)", "\\(a\\pi/\\sqrt2\\)"], "answer": 0, "solution": "\\(E^{(1)} = a\\langle x\\rangle\\). The ground-state density \\(\\frac{2}{\\pi}\\sin^2x\\) is symmetric about \\(\\pi/2\\), so \\(\\langle x\\rangle = \\pi/2\\) and \\(E^{(1)} = a\\pi/2\\).", "id": "q0031"}, {"subject": "QM", "chapter": "QM-6", "source": "CSIR-NET Dec 2011", "q": "The perturbation \\(H' = bx^4\\) is added to \\(V = \\frac12m\\omega^2x^2\\). The first-order correction to the ground-state energy is", "options": ["\\(\\dfrac{3b\\hbar^2}{4m^2\\omega^2}\\)", "\\(\\dfrac{3b\\hbar^2}{2m^2\\omega^2}\\)", "\\(\\dfrac{3b\\hbar^2}{2\\pi m^2\\omega^2}\\)", "\\(\\dfrac{15b\\hbar^2}{4m^2\\omega^2}\\)"], "answer": 0, "solution": "The ground state is a Gaussian with \\(\\langle x^2\\rangle = \\hbar/2m\\omega\\); for a Gaussian \\(\\langle x^4\\rangle = 3\\langle x^2\\rangle^2\\). So \\(E^{(1)} = 3b\\left(\\frac{\\hbar}{2m\\omega}\\right)^2 = \\frac{3b\\hbar^2}{4m^2\\omega^2}\\).", "id": "q0032"}, {"subject": "QM", "chapter": "QM-6", "source": "CSIR-NET Dec 2012", "q": "The energy eigenvalues of a particle in \\(V(x) = \\frac12m\\omega^2x^2 - ax\\) are", "options": ["\\(E_n = (n+\\frac12)\\hbar\\omega - \\dfrac{a^2}{2m\\omega^2}\\)", "\\(E_n = (n+\\frac12)\\hbar\\omega + \\dfrac{a^2}{2m\\omega^2}\\)", "\\(E_n = (n+\\frac12)\\hbar\\omega - \\dfrac{a^2}{m\\omega^2}\\)", "\\(E_n = (n+\\frac12)\\hbar\\omega\\)"], "answer": 0, "solution": "Complete the square: \\(V = \\frac12m\\omega^2(x - x_0)^2 - \\frac{a^2}{2m\\omega^2}\\) with \\(x_0 = a/m\\omega^2\\). A shifted oscillator plus a constant, so \\(E_n = (n+\\frac12)\\hbar\\omega - a^2/2m\\omega^2\\) (exact).", "id": "q0033"}, {"subject": "QM", "chapter": "QM-7", "source": "CSIR-NET June 2013", "q": "An electron is in the spin state \\(\\psi = \\begin{pmatrix}(1+i)/\\sqrt6\\\\ \\sqrt{2/3}\\end{pmatrix}\\) in the \\(S_z\\) basis. The probabilities of measuring \\(S_z = +\\hbar/2\\) and \\(-\\hbar/2\\) are", "options": ["1/2 and 1/2", "2/3 and 1/3", "1/4 and 3/4", "1/3 and 2/3"], "answer": 3, "solution": "\\(P_+ = |1+i|^2/6 = 2/6 = 1/3\\); \\(P_- = 2/3\\). They sum to 1.", "id": "q0034"}, {"subject": "QM", "chapter": "QM-7", "source": "CSIR-NET Dec 2014", "q": "For Pauli matrices \\(\\vec\\sigma\\) and constant vectors \\(\\vec a, \\vec b\\), the commutator \\([\\vec a\\cdot\\vec\\sigma,\\ \\vec b\\cdot\\vec\\sigma]\\) equals", "options": ["\\((\\vec a\\cdot\\vec b)(\\sigma_1+\\sigma_2+\\sigma_3)\\)", "\\(2i(\\vec a\\times\\vec b)\\cdot\\vec\\sigma\\)", "\\((\\vec a\\cdot\\vec b)I\\)", "\\(|\\vec a||\\vec b|I\\)"], "answer": 1, "solution": "Use \\((\\vec a\\cdot\\vec\\sigma)(\\vec b\\cdot\\vec\\sigma) = (\\vec a\\cdot\\vec b)I + i(\\vec a\\times\\vec b)\\cdot\\vec\\sigma\\). Subtracting the reversed product cancels the scalar term and doubles the cross term: \\(2i(\\vec a\\times\\vec b)\\cdot\\vec\\sigma\\).", "id": "q0035"}, {"subject": "EMT", "chapter": "EMT-2", "source": "CSIR-NET 2008", "q": "For an infinite line charge of density \\(\\lambda\\), the electrostatic potential at distance \\(r\\) has the form", "options": ["\\(\\dfrac{\\lambda a}{4\\pi\\varepsilon_0 r}\\)", "\\(\\dfrac{\\lambda}{2\\pi\\varepsilon_0}e^{-r/a}\\)", "\\(-\\dfrac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\dfrac ra\\)", "\\(\\dfrac{\\lambda}{4\\pi\\varepsilon_0}\\dfrac ra\\)"], "answer": 2, "solution": "\\(E = \\lambda/2\\pi\\varepsilon_0 r\\). \\(V(r) = -\\int_a^r E\\,dr = -\\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln(r/a)\\), with the reference at \\(r = a\\) (needed because the charge extends to infinity).", "id": "q0036"}, {"subject": "EMT", "chapter": "EMT-2", "source": "CSIR-NET Dec 2012", "q": "A point charge \\(q\\) of mass \\(m\\) is at a distance \\(d\\) below a grounded infinite conducting sheet in the \\(xy\\)-plane. For what \\(d\\) does the charge remain stationary?", "options": ["\\(q/4\\sqrt{mg\\pi\\varepsilon_0}\\)", "\\(q/\\sqrt{mg\\pi\\varepsilon_0}\\)", "There is no finite value of \\(d\\)", "\\(\\sqrt{mg\\pi\\varepsilon_0}/q\\)"], "answer": 0, "solution": "The image charge \\(-q\\) at distance \\(2d\\) attracts upward: \\(F = \\dfrac{q^2}{4\\pi\\varepsilon_0(2d)^2}\\). Balance with \\(mg\\): \\(d^2 = \\dfrac{q^2}{16\\pi\\varepsilon_0 mg}\\), so \\(d = \\dfrac{q}{4\\sqrt{\\pi\\varepsilon_0 mg}}\\).", "id": "q0037"}, {"subject": "EMT", "chapter": "EMT-2", "source": "CSIR-NET June 2014", "q": "A charged particle released from rest at distance \\(d\\) from a grounded infinite conducting plane reaches speed \\(u\\) at \\(d/2\\). At what distance from the plane will its speed be \\(2u\\)?", "options": ["\\(d/6\\)", "\\(d/3\\)", "\\(d/4\\)", "\\(d/5\\)"], "answer": 3, "solution": "Image potential energy \\(U(x) = -\\dfrac{q^2}{16\\pi\\varepsilon_0 x}\\). Then \\(\\frac12mv^2 = C\\left(\\frac1x - \\frac1d\\right)\\). At \\(x = d/2\\): \\(\\frac12mu^2 = C/d\\). For \\(2u\\): \\(4C/d = C(1/x - 1/d) \\Rightarrow 1/x = 5/d\\), \\(x = d/5\\).", "id": "q0038"}, {"subject": "EMT", "chapter": "EMT-2", "source": "CSIR-NET June 2014", "q": "A charge \\(-e\\) is at \\((d,0,0)\\), \\(d>0\\), and the region \\(x \\le 0\\) is filled with metal. The electric field at \\((d/2,0,0)\\) is", "options": ["\\(-\\dfrac{10e}{9\\pi\\varepsilon_0d^2}\\hat x\\)", "\\(\\dfrac{10e}{9\\pi\\varepsilon_0d^2}\\hat x\\)", "\\(\\dfrac{e}{\\pi\\varepsilon_0d^2}\\hat x\\)", "\\(-\\dfrac{e}{\\pi\\varepsilon_0d^2}\\hat x\\)"], "answer": 1, "solution": "Image \\(+e\\) at \\((-d,0,0)\\). The real charge \\(-e\\) (distance \\(d/2\\)) pulls the field toward itself, \\(+\\hat x\\): \\(\\frac{e}{\\pi\\varepsilon_0 d^2}\\). The image (distance \\(3d/2\\)) pushes along \\(+\\hat x\\): \\(\\frac{e}{9\\pi\\varepsilon_0d^2}\\). Total \\(\\frac{10e}{9\\pi\\varepsilon_0d^2}\\hat x\\).", "id": "q0039"}, {"subject": "EMT", "chapter": "EMT-2", "source": "CSIR-NET Dec 2016", "q": "Two uniformly charged insulating solid spheres A and B, each of radius \\(a\\), with charges \\(+Q\\) and \\(-Q\\), touch each other. The difference \\(V_A - V_B\\) between the potentials at their centres is", "options": ["\\(\\dfrac{Q}{4\\pi\\varepsilon_0a}\\)", "\\(-\\dfrac{Q}{2\\pi\\varepsilon_0a}\\)", "\\(\\dfrac{Q}{2\\pi\\varepsilon_0a}\\)", "\\(-\\dfrac{Q}{4\\pi\\varepsilon_0a}\\)"], "answer": 2, "solution": "Centre potential of a uniform sphere: \\(\\frac{3Q}{8\\pi\\varepsilon_0a}\\); from the other sphere (centre at \\(2a\\)): \\(\\mp\\frac{Q}{8\\pi\\varepsilon_0a}\\). \\(V_A = \\frac{Q}{4\\pi\\varepsilon_0a}\\), \\(V_B = -\\frac{Q}{4\\pi\\varepsilon_0a}\\), difference \\(\\frac{Q}{2\\pi\\varepsilon_0a}\\).", "id": "q0040"}, {"subject": "EMT", "chapter": "EMT-8", "source": "CSIR-NET June 2011", "q": "In a lossless dielectric, \\(\\vec E = E_0(\\hat x + A\\hat z)\\exp[ik_0\\{-ct + (x+\\sqrt3z)\\}]\\). The relative permittivity \\(\\varepsilon_r\\) and constant \\(A\\) are", "options": ["\\(\\varepsilon_r = 4,\\ A = -1/\\sqrt3\\)", "\\(\\varepsilon_r = 4,\\ A = +1/\\sqrt3\\)", "\\(\\varepsilon_r = 4,\\ A = \\sqrt3\\)", "\\(\\varepsilon_r = 4,\\ A = -\\sqrt3\\)"], "answer": 0, "solution": "\\(\\vec k = k_0(1,0,\\sqrt3)\\), \\(|k| = 2k_0\\), \\(\\omega = k_0c\\) so \\(v = c/2\\), \\(n = 2\\), \\(\\varepsilon_r = 4\\). Transversality \\(\\vec k\\cdot\\vec E = 0\\): \\(1 + \\sqrt3A = 0\\), \\(A = -1/\\sqrt3\\).", "id": "q0041"}, {"subject": "EMT", "chapter": "EMT-8", "source": "CSIR-NET Dec 2013", "q": "For \\(\\vec E = E_0\\cos[\\pi(0.3x + 0.4y - 1000t)]\\hat k\\), the associated magnetic field is", "options": ["\\(10^{-3}E_0\\cos[\\pi(0.3x+0.4y-1000t)]\\hat k\\)", "\\(10^{-4}E_0\\cos[\\pi(0.3x+0.4y-1000t)](4\\hat i - 3\\hat j)\\)", "\\(E_0\\cos[\\pi(0.3x+0.4y-1000t)](0.3\\hat i + 0.4\\hat j)\\)", "\\(10^{2}E_0\\cos[\\pi(0.3x+0.4y-1000t)](3\\hat i + 4\\hat j)\\)"], "answer": 1, "solution": "\\(\\vec B = \\frac{\\vec k\\times\\vec E}{\\omega}\\), \\(\\vec k = \\pi(0.3, 0.4, 0)\\), \\(\\omega = 1000\\pi\\). \\((0.3\\hat i + 0.4\\hat j)\\times\\hat k = -0.3\\hat j + 0.4\\hat i\\). Dividing by 1000: \\(10^{-4}(4\\hat i - 3\\hat j)E_0\\cos(\\dots)\\).", "id": "q0042"}, {"subject": "EMT", "chapter": "EMT-8", "source": "CSIR-NET June 2014", "q": "A shielded room must let only 1% of incident radiation intensity through at \\(\\omega = 10^7\\) rad/s. For a shield with \\(\\sigma = \\frac{1}{2\\pi}\\times10^6\\ (\\Omega\\text{m})^{-1}\\), the minimum thickness is (\\(\\ln10 = 2.3\\))", "options": ["4.60 mm", "2.30 mm", "0.23 mm", "0.46 m"], "answer": 1, "solution": "Skin depth \\(\\delta = \\sqrt{2/\\mu_0\\sigma\\omega} = \\sqrt{2/(4\\pi\\times10^{-7}\\cdot\\frac{10^6}{2\\pi}\\cdot10^7)} = 10^{-3}\\) m. Intensity falls as \\(e^{-2t/\\delta}\\): \\(2t/\\delta = \\ln100 = 4.6\\), so \\(t = 2.3\\delta = 2.30\\) mm.", "id": "q0043"}, {"subject": "EMT", "chapter": "EMT-9", "source": "CSIR-NET Dec 2012", "q": "For radiation from a charged particle, at large distance \\(r\\) the field \\(\\vec E\\) and Poynting vector \\(\\vec S\\) vary as \\(1/r^n\\) and \\(1/r^m\\). Then", "options": ["\\(n = 1, m = 1\\)", "\\(n = 2, m = 2\\)", "\\(n = 1, m = 2\\)", "\\(n = 2, m = 4\\)"], "answer": 2, "solution": "The radiation field falls as \\(1/r\\), and \\(S \\propto E^2\\) falls as \\(1/r^2\\), so the power through a sphere is constant.", "id": "q0044"}, {"subject": "EMT", "chapter": "EMT-9", "source": "CSIR-NET Dec 2014", "q": "A non-relativistic particle (mass \\(m\\), charge \\(e\\), velocity \\(v\\), acceleration \\(a\\)) radiates intensity \\(I\\). A particle of mass \\(m/2\\), charge \\(2e\\), velocity \\(v/2\\), acceleration \\(2a\\) radiates", "options": ["\\(16I\\)", "\\(8I\\)", "\\(4I\\)", "\\(2I\\)"], "answer": 0, "solution": "Larmor: \\(P = \\frac{q^2a^2}{6\\pi\\varepsilon_0c^3}\\), independent of mass and velocity. \\(P \\propto q^2a^2\\): factor \\(4\\times4 = 16\\).", "id": "q0045"}, {"subject": "EMT", "chapter": "EMT-9", "source": "CSIR-NET June 2015", "q": "A plane wave travels along \\(+z\\) with maximum electric field 10 V/m along \\(x\\). The approximate maximum power per unit area and maximum \\(B\\) are", "options": ["\\(3.3\\times10^{-7}\\) W/m\\(^2\\), 10 T", "\\(3.3\\times10^{-7}\\) W/m\\(^2\\), \\(3.3\\times10^{-4}\\) T", "0.265 W/m\\(^2\\), 10 T", "0.265 W/m\\(^2\\), \\(3.3\\times10^{-8}\\) T"], "answer": 3, "solution": "\\(B_0 = E_0/c = 10/(3\\times10^8) = 3.3\\times10^{-8}\\) T. Peak Poynting flux \\(S_\\text{max} = \\varepsilon_0cE_0^2 = 8.85\\times10^{-12}\\times3\\times10^8\\times100 \\approx 0.265\\) W/m\\(^2\\).", "id": "q0046"}, {"subject": "MMP", "chapter": "MMP-8", "source": "CSIR-NET June 2011", "q": "The eigenvalues of the \\(3\\times3\\) matrix \\(M\\) whose every entry is 1 are", "options": ["0, 1, 2", "0, 0, 3", "1, 1, 1", "\\(-1\\), 1, 3"], "answer": 1, "solution": "\\(M\\) has rank 1 so two eigenvalues are 0; the trace gives the third: 3. (Eigenvector \\((1,1,1)\\).)", "id": "q0047"}, {"subject": "MMP", "chapter": "MMP-8", "source": "CSIR-NET June 2011", "q": "For the same all-ones \\(3\\times3\\) matrix \\(M\\), \\(e^M\\) simplifies to", "options": ["\\(I + \\left(\\dfrac{e^3-1}{3}\\right)M\\)", "\\(I + M + \\dfrac{M^2}{2!}\\)", "\\(I + 3^3M\\)", "\\((e-1)M\\)"], "answer": 0, "solution": "\\(M^2 = 3M\\), so \\(M^n = 3^{n-1}M\\). \\(e^M = I + \\sum_{n\\ge1}\\frac{3^{n-1}}{n!}M = I + \\frac{e^3-1}{3}M\\).", "id": "q0048"}, {"subject": "MMP", "chapter": "MMP-8", "source": "CSIR-NET Dec 2011", "q": "A \\(3\\times3\\) matrix has \\(\\mathrm{Tr}M = 6\\), \\(\\mathrm{Tr}M^2 = 26\\), \\(\\mathrm{Tr}M^3 = 90\\). A possible set of eigenvalues is", "options": ["\\(\\{1,1,4\\}\\)", "\\(\\{-1,0,7\\}\\)", "\\(\\{-1,3,4\\}\\)", "\\(\\{2,2,2\\}\\)"], "answer": 2, "solution": "Check sums: \\(-1+3+4 = 6\\); \\(1+9+16 = 26\\); \\(-1+27+64 = 90\\). Only (c) satisfies all three.", "id": "q0049"}, {"subject": "MMP", "chapter": "MMP-8", "source": "CSIR-NET June 2012", "q": "The eigenvalues of \\(A = \\begin{pmatrix}1&2&3\\\\2&4&6\\\\3&6&9\\end{pmatrix}\\) are", "options": ["(1, 4, 9)", "(0, 7, 7)", "(0, 1, 13)", "(0, 0, 14)"], "answer": 3, "solution": "Every row is a multiple of \\((1,2,3)\\): rank 1, so two zero eigenvalues. The nonzero one equals the trace, \\(1+4+9 = 14\\).", "id": "q0050"}, {"subject": "MMP", "chapter": "MMP-8", "source": "CSIR-NET June 2012", "q": "For a unit vector \\(\\hat n\\), the eigenvalues of \\(A = \\begin{pmatrix}0&-n_3&n_2\\\\n_3&0&-n_1\\\\-n_2&n_1&0\\end{pmatrix}\\) are", "options": ["\\(0, i, -i\\)", "\\(0, 1, -1\\)", "\\(0, 1+i, -1-i\\)", "0, 0, 0"], "answer": 0, "solution": "\\(A\\vec v = \\hat n\\times\\vec v\\). \\(\\hat n\\) itself gives 0. Real antisymmetric means purely imaginary eigenvalues in \\(\\pm\\) pairs; the characteristic equation \\(\\lambda(\\lambda^2 + |\\hat n|^2) = 0\\) gives \\(\\pm i\\).", "id": "q0051"}, {"subject": "MMP", "chapter": "MMP-8", "source": "CSIR-NET Dec 2012", "q": "A \\(2\\times2\\) matrix has eigenvalues \\(e^{i\\pi/5}\\) and \\(e^{i\\pi/6}\\). The smallest \\(n\\) with \\(A^n = I\\) is", "options": ["20", "30", "60", "120"], "answer": 2, "solution": "Need \\(e^{in\\pi/5} = 1\\) (so \\(10\\,|\\,n\\)) and \\(e^{in\\pi/6} = 1\\) (so \\(12\\,|\\,n\\)). LCM(10, 12) = 60.", "id": "q0052"}, {"subject": "MMP", "chapter": "MMP-10", "source": "CSIR-NET Dec 2011", "q": "An unbiased die is thrown three times. The probability that the numbers add up to 16 is", "options": ["1/16", "1/36", "1/108", "1/216"], "answer": 1, "solution": "Outcomes summing to 16: permutations of (6,6,4) [3] and (6,5,5) [3], total 6. Probability \\(6/216 = 1/36\\).", "id": "q0053"}, {"subject": "MMP", "chapter": "MMP-10", "source": "CSIR-NET June 2012", "q": "A radioactive source follows Poisson statistics with mean rate \\(\\lambda\\) per second. The minimum counting time for relative error below 1% is", "options": ["\\(100/\\lambda\\)", "\\(10^4/\\lambda^2\\)", "\\(10^4/\\lambda\\)", "\\(1/\\lambda\\)"], "answer": 2, "solution": "For \\(N = \\lambda T\\) counts, relative error \\(= \\sqrt N/N = 1/\\sqrt{\\lambda T} \u003c 0.01 \\Rightarrow \\lambda T > 10^4\\), \\(T > 10^4/\\lambda\\).", "id": "q0054"}, {"subject": "MMP", "chapter": "MMP-10", "source": "CSIR-NET June 2012", "q": "A ball is picked at random from one of two boxes: box 1 has 2 black and 3 white balls, box 2 has 3 black and 4 white. The probability it is white is", "options": ["34/70", "41/70", "36/70", "29/70"], "answer": 1, "solution": "\\(P = \\frac12\\cdot\\frac35 + \\frac12\\cdot\\frac47 = \\frac12\\left(\\frac{21+20}{35}\\right) = \\frac{41}{70}\\).", "id": "q0055"}, {"subject": "MMP", "chapter": "MMP-10", "source": "CSIR-NET June 2012", "q": "A bag has exactly \\(n\\) balls labelled \\(n\\), for \\(n = 1\\ldots N\\). Balls are drawn at random with replacement many times. The average label tends to", "options": ["\\(\\dfrac{2N+1}{3}\\)", "\\(\\dfrac N2\\)", "\\(\\dfrac{N+1}{2}\\)", "\\(\\dfrac{N(N+1)}{2}\\)"], "answer": 0, "solution": "\\(\\langle n\\rangle = \\dfrac{\\sum n\\cdot n}{\\sum n} = \\dfrac{N(N+1)(2N+1)/6}{N(N+1)/2} = \\dfrac{2N+1}{3}\\).", "id": "q0056"}, {"subject": "MMP", "chapter": "MMP-10", "source": "CSIR-NET Dec 2012", "q": "In five cricket matches a captain calls Heads every time. The probability that he wins 3 tosses and loses 2 is", "options": ["1/8", "5/8", "3/16", "5/16"], "answer": 3, "solution": "Binomial: \\(\\binom53\\left(\\frac12\\right)^5 = \\frac{10}{32} = \\frac{5}{16}\\).", "id": "q0057"}, {"subject": "MMP", "chapter": "MMP-5", "source": "CSIR-NET Dec 2011", "q": "Given the generating function \\(\\sum P_n(x)t^n = (1-2xt+t^2)^{-1/2}\\), the value of \\(P_3(-1)\\) is", "options": ["5/2", "3/2", "+1", "\\(-1\\)"], "answer": 3, "solution": "At \\(x = -1\\): \\((1+t)^{-1} = \\sum(-1)^nt^n\\), so \\(P_n(-1) = (-1)^n\\) and \\(P_3(-1) = -1\\).", "id": "q0058"}, {"subject": "MMP", "chapter": "MMP-5", "source": "CSIR-NET Dec 2011", "q": "\\(x_1(t), x_2(t)\\) are independent solutions of \\(\\ddot x + 2\\dot x + f(t)x = 0\\) and \\(w(t) = x_1\\dot x_2 - x_2\\dot x_1\\). If \\(w(0) = 1\\), then \\(w(1)\\) is", "options": ["1", "\\(e^2\\)", "\\(1/e\\)", "\\(1/e^2\\)"], "answer": 3, "solution": "Abel's identity: \\(\\dot w = -2w\\), so \\(w(t) = w(0)e^{-2t}\\) and \\(w(1) = e^{-2}\\).", "id": "q0059"}, {"subject": "NP", "chapter": "NP-1", "source": "CSIR-NET June 2011", "q": "The radius of \\({}^{64}_{29}\\)Cu is \\(4.8\\times10^{-13}\\) cm. The radius of \\({}^{27}_{12}\\)Mg is estimated to be", "options": ["\\(2.86\\times10^{-13}\\) cm", "\\(5.2\\times10^{-13}\\) cm", "\\(3.6\\times10^{-13}\\) cm", "\\(8.6\\times10^{-13}\\) cm"], "answer": 2, "solution": "\\(R \\propto A^{1/3}\\): \\(R_\\text{Mg} = 4.8\\times(27/64)^{1/3} = 4.8\\times\\frac34 = 3.6\\times10^{-13}\\) cm.", "id": "q0060"}, {"subject": "NP", "chapter": "NP-1", "source": "CSIR-NET June 2011", "q": "The rms kinetic energy of a nucleon in a nucleus of mass number \\(A\\), in its ground state, varies as", "options": ["\\(A^{4/3}\\)", "\\(A^{1/3}\\)", "\\(A^{-1/3}\\)", "\\(A^{-2/3}\\)"], "answer": 3, "solution": "Confinement in \\(R \\propto A^{1/3}\\) gives \\(p \\sim \\hbar/R\\), so \\(E \\sim p^2/2m \\propto R^{-2} \\propto A^{-2/3}\\).", "id": "q0061"}, {"subject": "NP", "chapter": "NP-1", "source": "CSIR-NET Dec 2013", "q": "The intrinsic electric dipole moment of a nucleus \\({}^A_ZX\\)", "options": ["increases with \\(Z\\), independent of \\(A\\)", "decreases with \\(Z\\), independent of \\(A\\)", "is always zero", "increases with \\(Z\\) and \\(A\\)"], "answer": 2, "solution": "Nuclear states have definite parity, so \\(\\langle\\psi|\\vec d|\\psi\\rangle\\) (an odd-parity operator) vanishes. A non-zero EDM would also need T violation.", "id": "q0062"}, {"subject": "NP", "chapter": "NP-1", "source": "CSIR-NET June 2017", "q": "The range of the nuclear force from pion exchange is 1.40 fm. With \\(m_\\pi = 140\\) MeV/\\(c^2\\) and \\(m_\\rho = 770\\) MeV/\\(c^2\\), the range from rho exchange is", "options": ["1.40 fm", "7.70 fm", "0.25 fm", "0.18 fm"], "answer": 2, "solution": "Yukawa range \\(\\sim \\hbar/mc \\propto 1/m\\): \\(1.40\\times140/770 \\approx 0.25\\) fm.", "id": "q0063"}, {"subject": "NP", "chapter": "NP-1", "source": "CSIR-NET June 2025", "q": "Binding energies per nucleon of \\(X\\,(A = 240)\\) and \\(Y\\,(A = 120)\\) are 7.6 MeV and 8.5 MeV. The energy released in the symmetric fission \\(X \\to Y + Y\\) is", "options": ["94 MeV", "9.4 MeV", "108 MeV", "216 MeV"], "answer": 3, "solution": "\\(Q = 2(120)(8.5) - 240(7.6) = 2040 - 1824 = 216\\) MeV.", "id": "q0064"}, {"subject": "NP", "chapter": "NP-3", "source": "CSIR-NET Dec 2011", "q": "According to the shell model, the spin-parities of \\({}^{125}_{51}\\)Sb and \\({}^{89}_{38}\\)Sr are respectively", "options": ["\\(\\frac52^+\\) and \\(\\frac52^+\\)", "\\(\\frac52^+\\) and \\(\\frac72^+\\)", "\\(\\frac72^+\\) and \\(\\frac52^+\\)", "\\(\\frac72^+\\) and \\(\\frac72^+\\)"], "answer": 2, "solution": "Sb: 51st proton beyond the \\(Z = 50\\) shell goes to \\(1g_{7/2}\\): \\(\\frac72^+\\). Sr-89: \\(N = 51\\), odd neutron in \\(2d_{5/2}\\): \\(\\frac52^+\\).", "id": "q0065"}, {"subject": "NP", "chapter": "NP-3", "source": "CSIR-NET Dec 2011", "q": "The Coulomb energy difference between mirror nuclei \\({}^{49}_{24}\\)Cr and \\({}^{49}_{25}\\)Mn is 6.0 MeV. With uniform charge and \\(e^2 \\approx 1.0\\) MeV fm, the radius of the Mn nucleus is", "options": ["\\(4.9\\times10^{-13}\\) m", "\\(4.9\\times10^{-15}\\) m", "\\(5.1\\times10^{-13}\\) m", "\\(5.1\\times10^{-15}\\) m"], "answer": 1, "solution": "\\(E_C = \\frac35\\frac{e^2}{R}Z^2\\). \\(\\Delta E = \\frac35\\frac{e^2}{R}(25^2 - 24^2) = \\frac35\\cdot\\frac{49}{R}\\) MeV fm \\(= 6.0\\) MeV, so \\(R = 29.4/6 = 4.9\\) fm \\(= 4.9\\times10^{-15}\\) m.", "id": "q0066"}, {"subject": "NP", "chapter": "NP-3", "source": "CSIR-NET Dec 2012", "q": "The single-particle energy difference between \\(p_{3/2}\\) and \\(p_{1/2}\\) in \\({}^{114}_{50}\\)Sn is 3 MeV. The splitting between the states of the \\(1f\\) orbital is", "options": ["\\(-7\\) MeV", "7 MeV", "5 MeV", "\\(-5\\) MeV"], "answer": 1, "solution": "Spin-orbit splitting \\(\\propto (2\\ell+1)\\). For \\(p\\) (\\(\\ell = 1\\)): 3 units \\(=\\) 3 MeV, so 1 MeV per unit. For \\(f\\) (\\(\\ell = 3\\)): 7 MeV.", "id": "q0067"}, {"subject": "NP", "chapter": "NP-3", "source": "CSIR-NET June 2014", "q": "A permanently deformed even-even nucleus has its \\(J^P = 2^+\\) rotational level at 93 keV. The energy of the next excited state is", "options": ["372 keV", "310 keV", "273 keV", "186 keV"], "answer": 1, "solution": "\\(E_J \\propto J(J+1)\\). \\(E_2 = 6k = 93\\) keV, so \\(k = 15.5\\) keV. Next state \\(4^+\\): \\(E_4 = 20k = 310\\) keV.", "id": "q0068"}, {"subject": "NP", "chapter": "NP-3", "source": "CSIR-NET Dec 2013", "q": "According to the shell model, the total angular momentum and parity of the ground state of \\({}^7_3\\)Li are", "options": ["\\(\\frac32\\) with negative parity", "\\(\\frac32\\) with positive parity", "\\(\\frac12\\) with positive parity", "\\(\\frac72\\) with negative parity"], "answer": 0, "solution": "Neutrons (4) pair off. The third proton sits in \\(1p_{3/2}\\) (\\(\\ell = 1\\)): \\(J = \\frac32\\), parity \\((-1)^1 = -\\).", "id": "q0069"}, {"subject": "NP", "chapter": "NP-9", "source": "CSIR-NET Dec 2011", "q": "An atom of mass \\(M\\) is excited to mass \\(M+\\Delta\\) by capturing a photon. The photon frequency needed is", "options": ["\\(\\Delta c^2/2h\\)", "\\(\\Delta c^2/h\\)", "\\(\\Delta^2c^2/2Mh\\)", "\\(\\Delta(\\Delta+2M)c^2/2Mh\\)"], "answer": 3, "solution": "Invariant mass: \\((h\\nu + Mc^2)^2 - (h\\nu)^2 = (M+\\Delta)^2c^4\\). So \\(2h\\nu Mc^2 = (2M\\Delta + \\Delta^2)c^4\\) and \\(\\nu = \\frac{\\Delta(\\Delta+2M)c^2}{2Mh}\\). The extra term covers recoil.", "id": "q0070"}, {"subject": "NP", "chapter": "NP-9", "source": "CSIR-NET June 2011", "q": "In the \\(\\tau^-\\) rest frame, \\(\\tau^- \\to \\pi^- + \\nu_\\tau\\) (neutrino massless). The energy of the \\(\\pi^-\\) is", "options": ["\\(\\dfrac{(M_\\tau^2 - M_\\pi^2)c^2}{2M_\\tau}\\)", "\\(\\dfrac{(M_\\tau^2 + M_\\pi^2)c^2}{2M_\\tau}\\)", "\\((M_\\tau - M_\\pi)c^2\\)", "\\(\\sqrt{M_\\tau M_\\pi}\\,c^2\\)"], "answer": 1, "solution": "Two-body decay: \\(E_\\pi = \\frac{M_\\tau^2 + M_\\pi^2 - m_\\nu^2}{2M_\\tau}c^2\\) with \\(m_\\nu = 0\\). Option (a) is the neutrino's energy.", "id": "q0071"}, {"subject": "SSP", "chapter": "SSP-1", "source": "CSIR-NET June 2011", "q": "Graphene is a honeycomb lattice of carbon atoms with spacing \\(a\\) between neighbouring atoms. The area of its Wigner-Seitz cell is", "options": ["\\(2a^2\\)", "\\(\\frac{\\sqrt3}{2}a^2\\)", "\\(6\\sqrt3a^2\\)", "\\(\\frac{3\\sqrt3}{2}a^2\\)"], "answer": 3, "solution": "The underlying Bravais lattice is triangular with lattice constant \\(\\sqrt3a\\) and a two-atom basis. Primitive cell area \\(= \\frac{\\sqrt3}{2}(\\sqrt3a)^2 = \\frac{3\\sqrt3}{2}a^2\\), the same as the Wigner-Seitz cell.", "id": "q0072"}, {"subject": "SSP", "chapter": "SSP-1", "source": "CSIR-NET Dec 2014", "q": "NaCl is modelled as touching spheres (Na radius \\(r_1\\), Cl radius \\(r_2\\)) whose centres form a simple cubic lattice. The packing fraction is", "options": ["\\(\\pi\\left[\\left(\\frac{r_1}{r_1+r_2}\\right)^3 + \\left(\\frac{r_2}{r_1+r_2}\\right)^3\\right]\\)", "\\(\\dfrac{2\\pi}{3}\\dfrac{r_1^3+r_2^3}{(r_1+r_2)^3}\\)", "\\(\\dfrac{r_1^3+r_2^3}{(r_1+r_2)^3}\\)", "\\(\\dfrac{\\pi}{2}\\dfrac{r_1^3+r_2^3}{(r_1+r_2)^3}\\)"], "answer": 1, "solution": "Cube edge \\(r_1+r_2\\); its 8 corners alternate Na/Cl, giving \\(\\frac12\\) Na and \\(\\frac12\\) Cl per cube. Fraction \\(= \\frac{\\frac12\\cdot\\frac43\\pi(r_1^3+r_2^3)}{(r_1+r_2)^3} = \\frac{2\\pi}{3}\\frac{r_1^3+r_2^3}{(r_1+r_2)^3}\\).", "id": "q0073"}, {"subject": "SSP", "chapter": "SSP-7", "source": "GATE 2020", "q": "A 1D non-magnetic crystal has one atom per unit cell; valence electrons do not interact with each other and interact weakly with the ions. With \\(n\\) valence electrons per cell, at 0 K", "options": ["the crystal is metallic for any \\(n\\)", "the crystal is non-metallic for any \\(n\\)", "the crystal is metallic for even \\(n\\)", "the crystal is metallic for odd \\(n\\)"], "answer": 3, "solution": "Each band holds 2 electrons per cell (spin). Odd \\(n\\) leaves the top band half-filled: metal. Even \\(n\\) fills bands completely and, with weak periodic potential opening gaps, gives an insulator.", "id": "q0074"}, {"subject": "SSP", "chapter": "SSP-9", "source": "GATE 2021", "q": "Choose the correct statement:", "options": ["Silicon is a direct band gap semiconductor", "Conductivity of metals decreases with increasing temperature", "Conductivity of semiconductors decreases with increasing temperature", "Gallium arsenide is an indirect band gap semiconductor"], "answer": 1, "solution": "In metals, phonon scattering grows with \\(T\\), so resistivity rises and conductivity falls. Si is indirect, GaAs is direct, and semiconductor conductivity rises with \\(T\\) (more carriers).", "id": "q0075"}, {"subject": "SSP", "chapter": "SSP-12", "source": "GATE 2009", "q": "A superconducting ring is cooled below \\(T_c\\) in a magnetic field. The total magnetic flux through the ring is", "options": ["0", "\\(n\\dfrac{h}{2e}\\)", "\\(\\dfrac{nh}{4\\pi e}\\)", "\\(\\dfrac{ne^2}{hc}\\)"], "answer": 1, "solution": "Flux through a superconducting ring is quantized in units of \\(\\Phi_0 = h/2e\\) (the charge carriers are Cooper pairs, \\(2e\\)).", "id": "q0076"}, {"subject": "SSP", "chapter": "SSP-12", "source": "GATE 2013", "q": "In BCS theory, which statement is NOT correct?", "options": ["Presence of an energy gap below \\(T_c\\)", "Different critical temperatures for isotopes", "Quantization of magnetic flux in a ring in units of \\(h/e\\)", "Presence of the Meissner effect"], "answer": 2, "solution": "BCS explains the gap, the isotope effect (\\(T_c \\propto M^{-1/2}\\)) and the Meissner effect. Flux is quantized in \\(h/2e\\), not \\(h/e\\).", "id": "q0077"}, {"subject": "SSP", "chapter": "SSP-12", "source": "GATE 2010", "q": "The thermal conductivity of a material falls when it goes from the normal to the superconducting state because", "options": ["Cooper pairs cannot transfer energy to the lattice", "upon forming Cooper pairs, the lattice becomes less efficient at heat transfer", "normal electrons lose their ability to carry heat by coupling to Cooper pairs", "the heat capacity rises on transition, reducing thermal conductivity"], "answer": 0, "solution": "Condensed Cooper pairs carry no entropy and do not exchange energy with the lattice, so they don't conduct heat. Fewer normal electrons remain, so electronic thermal conductivity falls.", "id": "q0078"}, {"subject": "TSM", "chapter": "TSM-7", "source": "GATE 2017", "q": "Two particles occupy two non-degenerate levels 1 and 2, and level 1 always contains a particle. The probability that level 2 also contains a particle when the particles are (i) distinguishable and (ii) bosons is", "options": ["(i) 1/2, (ii) 1/3", "(i) 1/2, (ii) 1/2", "(i) 2/3, (ii) 1/2", "(i) 1, (ii) 0"], "answer": 2, "solution": "(i) Configurations with level 1 occupied: (AB,–), (A,B), (B,A): 3, of which 2 have level 2 occupied: 2/3. (ii) Bosons: {both in 1}, {one each}: 1 of 2, giving 1/2.", "id": "q0079"}, {"subject": "TSM", "chapter": "TSM-7", "source": "GATE 2018", "q": "Three particles are distributed among four non-degenerate levels. The number of ways for (i) distinguishable particles and (ii) identical bosons is", "options": ["(i) 24, (ii) 4", "(i) 24, (ii) 20", "(i) 64, (ii) 20", "(i) 64, (ii) 16"], "answer": 2, "solution": "(i) \\(4^3 = 64\\). (ii) Bosons: \\(\\binom{n+g-1}{n} = \\binom{6}{3} = 20\\).", "id": "q0080"}, {"subject": "TSM", "chapter": "TSM-9", "source": "JEST 2015", "q": "For non-interacting fermions in \\(d\\) dimensions, \\(D(E) \\propto E^{d/2-1}\\). At fixed volume, the Fermi energy of \\(N\\) particles in 3, 2 and 1 dimensions scales as", "options": ["\\(N^2, N, N^{2/3}\\)", "\\(N, N^{2/3}, N^2\\)", "\\(N, N^2, N^{2/3}\\)", "\\(N^{2/3}, N, N^2\\)"], "answer": 3, "solution": "\\(N = \\int_0^{E_F}D\\,dE \\propto E_F^{d/2}\\), so \\(E_F \\propto N^{2/d}\\): \\(N^{2/3}\\) (3D), \\(N\\) (2D), \\(N^2\\) (1D).", "id": "q0081"}, {"subject": "TSM", "chapter": "TSM-8", "source": "GATE 2022", "q": "In a 2D square lattice, phonon frequency in the long-wavelength limit varies linearly with \\(k\\). The phonon density of states is proportional to", "options": ["\\(\\omega\\)", "\\(\\omega^2\\)", "\\(1/\\sqrt\\omega\\)", "\\(\\sqrt\\omega\\)"], "answer": 0, "solution": "In 2D, number of modes \\(\\propto k^2 \\propto \\omega^2\\), so \\(g(\\omega) = dN/d\\omega \\propto \\omega\\).", "id": "q0082"}, {"subject": "TSM", "chapter": "TSM-12", "source": "CSIR-NET June 2020", "q": "For three spins with \\(H = J(S_1S_2 + S_2S_3)\\), \\(S_i = \\pm1\\), the canonical partition function at temperature \\(T\\) is", "options": ["\\(2\\left(2\\sinh\\frac{J}{k_BT}\\right)^2\\)", "\\(2\\left(2\\cosh\\frac{J}{k_BT}\\right)^2\\)", "\\(2\\left(2\\cosh\\frac{J}{k_BT}\\right)^3\\)", "\\(2\\cosh\\frac{J}{k_BT}\\)"], "answer": 1, "solution": "Change variables to bond spins \\(\\tau_1 = S_1S_2\\), \\(\\tau_2 = S_2S_3\\) (plus \\(S_2\\)): they are independent. \\(Z = 2\\left(\\sum_\\tau e^{-\\beta J\\tau}\\right)^2 = 2(2\\cosh\\beta J)^2\\).", "id": "q0083"}, {"subject": "TSM", "chapter": "TSM-12", "source": "CSIR-NET June 2017", "q": "For three Ising spins with \\(H = -JS_0(S_1 + S_2)\\), the average energy at inverse temperature \\(\\beta\\) is", "options": ["\\(-\\dfrac{1+\\cosh2\\beta J}{2\\beta\\sinh2\\beta J}\\)", "\\(-2J[1+\\cosh2\\beta J]\\)", "\\(-2/\\beta\\)", "\\(-2J\\dfrac{\\sinh2\\beta J}{1+\\cosh2\\beta J}\\)"], "answer": 3, "solution": "For fixed \\(S_0\\), each of \\(S_1, S_2\\) contributes \\(2\\cosh\\beta J\\): \\(Z = 2(2\\cosh\\beta J)^2 = 4(1+\\cosh2\\beta J)\\). \\(E = -\\partial_\\beta\\ln Z = -\\frac{2J\\sinh2\\beta J}{1+\\cosh2\\beta J}\\).", "id": "q0084"}, {"subject": "TSM", "chapter": "TSM-12", "source": "CSIR-NET June 2019", "q": "For three Ising spins with \\(H = -J(S_1S_2 + S_2S_3) - hS_1\\), \\(J, h > 0\\), the mean value of \\(S_3\\) at temperature \\(T = 1/k_B\\beta\\) is", "options": ["\\(\\tanh^3(\\beta J)\\)", "\\(\\tanh(\\beta h)\\tanh^2(\\beta J)\\)", "\\(\\sinh(\\beta h)\\sinh^2(\\beta J)\\)", "0"], "answer": 1, "solution": "Use independent variables \\(S_1\\), \\(\\tau_1 = S_1S_2\\), \\(\\tau_2 = S_2S_3\\); then \\(S_3 = S_1\\tau_1\\tau_2\\) and \\(H = -J(\\tau_1+\\tau_2) - hS_1\\) factorizes. \\(\\langle S_3\\rangle = \\langle S_1\\rangle\\langle\\tau_1\\rangle\\langle\\tau_2\\rangle = \\tanh\\beta h\\,\\tanh^2\\beta J\\).", "id": "q0085"}, {"subject": "TSM", "chapter": "TSM-8", "source": "CSIR-NET Dec 2015", "q": "For \\(N\\) non-interacting spins with \\(H = -\\mu_0B\\sum_iS_{iz}\\), \\(S_{iz} = \\pm1\\), at a temperature where \\(e^{\\mu_0B/k_BT} = 2\\), the specific heat per particle is", "options": ["\\(\\frac{16}{25}k_B\\)", "\\(\\frac{8}{25}k_B\\ln2\\)", "\\(k_B(\\ln2)^2\\)", "\\(\\frac{16}{25}k_B(\\ln2)^2\\)"], "answer": 3, "solution": "Two-level paramagnet: \\(C = k_Bx^2\\,\\text{sech}^2x\\) with \\(x = \\mu_0B/k_BT = \\ln2\\). \\(\\cosh(\\ln2) = \\frac{2+1/2}{2} = \\frac54\\), so \\(\\text{sech}^2 = \\frac{16}{25}\\) and \\(C = \\frac{16}{25}k_B(\\ln2)^2\\).", "id": "q0086"}, {"subject": "TSM", "chapter": "TSM-3", "source": "CSIR-NET June 2019", "q": "A magnetic system has free energy \\(F = \\frac12am^2 - \\frac14bm^4 + \\frac16m^6\\) with \\(a, b > 0\\). At fixed \\(a\\), the critical \\(b\\) above which the minimum of \\(F\\) is at non-zero magnetisation is", "options": ["\\(\\sqrt{10a/3}\\)", "\\(\\sqrt{16a/3}\\)", "\\(\\frac{10}{3}\\sqrt a\\)", "\\(\\frac{16}{3}\\sqrt a\\)"], "answer": 1, "solution": "First-order transition when a nonzero minimum has \\(F = 0\\). With \\(u = m^2\\): \\(F' = 0 \\Rightarrow u^2 - bu + a = 0\\); \\(F = 0 \\Rightarrow \\frac12a - \\frac14bu + \\frac16u^2 = 0\\). Eliminating \\(u^2\\): \\(u = 4a/b\\); substituting, \\(b^2 = 16a/3\\), \\(b_c = \\sqrt{16a/3}\\).", "id": "q0087"}, {"subject": "EL", "chapter": "EL-11", "source": "CSIR-NET Dec 2012", "q": "A 7 MHz radio carrier is amplitude-modulated by audio with a maximum frequency of 10 kHz. The modulated spectrum is zero outside the band", "options": ["7.00 MHz to 7.01 MHz", "6.99 MHz to 7.01 MHz", "6.99 MHz to 7.00 MHz", "6.995 MHz to 7.005 MHz"], "answer": 1, "solution": "AM produces sidebands at \\(f_c \\pm f_m\\), up to \\(7\\,\\text{MHz} \\pm 10\\,\\text{kHz}\\): 6.99 to 7.01 MHz (bandwidth \\(2f_m = 20\\) kHz).", "id": "q0088"}, {"subject": "EL", "chapter": "EL-3", "source": "JEST 2025", "q": "A silicon p-n diode at 27 °C (\\(\\eta = 2\\), \\(I \\gg I_s\\)). To double the current, the forward bias must increase by about", "options": ["54 mV", "36 mV", "72 mV", "18 mV"], "answer": 1, "solution": "\\(I \\approx I_se^{V/\\eta V_T}\\). Doubling: \\(\\Delta V = \\eta V_T\\ln2 = 2\\times25.9\\,\\text{mV}\\times0.693 \\approx 36\\) mV.", "id": "q0089"}, {"subject": "EL", "chapter": "EL-12", "source": "GATE 2006", "q": "In a Hartley oscillator tank circuit with inductors \\(L_1, L_2\\) (mutual inductance \\(M\\)) and capacitor \\(C\\), the oscillation frequency is", "options": ["\\(\\dfrac{1}{2\\pi\\sqrt{(L_1+L_2+2M)C}}\\)", "\\(\\dfrac{1}{2\\pi\\sqrt{(L_1+L_2-2M)C}}\\)", "\\(\\dfrac{1}{2\\pi\\sqrt{(L_1+L_2+M)C}}\\)", "\\(\\dfrac{1}{2\\pi\\sqrt{(L_1+L_2-M)C}}\\)"], "answer": 0, "solution": "The two series-aiding coils have \\(L_\\text{eq} = L_1 + L_2 + 2M\\), and \\(f = 1/2\\pi\\sqrt{L_\\text{eq}C}\\).", "id": "q0090"}, {"subject": "EL", "chapter": "EL-12", "source": "GATE 2004", "q": "A Wien bridge oscillator must run at 300 Hz with \\(C = 0.01\\,\\mu\\)F and \\(R_1 = 12\\) kΩ. The values of \\(R\\) and \\(R_2\\) are", "options": ["\\(R = 48\\) kΩ, \\(R_2 = 12\\) kΩ", "\\(R = 26\\) kΩ, \\(R_2 = 24\\) kΩ", "\\(R = 530\\) Ω, \\(R_2 = 1\\) MΩ", "\\(R = 53\\) kΩ, \\(R_2 = 24\\) kΩ"], "answer": 3, "solution": "\\(f = 1/2\\pi RC \\Rightarrow R = 1/(2\\pi\\cdot300\\cdot10^{-8}) \\approx 53\\) kΩ. Sustained oscillation needs gain 3: \\(1 + R_2/R_1 = 3\\), \\(R_2 = 24\\) kΩ.", "id": "q0091"}, {"subject": "EL", "chapter": "EL-16", "source": "CSIR-NET June 2017", "q": "A \\(2\\times4\\) decoder with an enable input can function as a", "options": ["\\(4\\times1\\) multiplexer", "\\(1\\times4\\) demultiplexer", "\\(4\\times2\\) encoder", "\\(4\\times2\\) priority encoder"], "answer": 1, "solution": "Use the enable line as the data input and the two select lines as address: the data appears on the one addressed output. That is a 1-to-4 demultiplexer.", "id": "q0092"}, {"subject": "EL", "chapter": "EL-16", "source": "GATE 2004", "q": "A half-adder is a digital circuit with", "options": ["three inputs and one output", "three inputs and two outputs", "two inputs and one output", "two inputs and two outputs"], "answer": 3, "solution": "Inputs A, B; outputs Sum \\(= A\\oplus B\\) and Carry \\(= AB\\).", "id": "q0093"}, {"subject": "EL", "chapter": "EL-16", "source": "TIFR 2017", "q": "For exact calculation with minimum complexity, two four-digit binary numbers can be added with", "options": ["1 full adder and 3 half-adders", "2 full adders and 2 half-adders", "3 full adders and 1 half-adder", "4 full adders"], "answer": 2, "solution": "The least significant bit has no carry-in, so a half-adder suffices there; each of the other 3 bits needs a full adder.", "id": "q0094"}, {"subject": "EL", "chapter": "EL-1", "source": "CSIR-NET Dec 2012", "q": "Band-pass and band-reject filters are made by combining a low-pass (cut-off \\(\\omega_0^{LP}\\)) and a high-pass (cut-off \\(\\omega_0^{HP}\\)) filter in series and in parallel respectively. The required conditions are", "options": ["\\(\\omega_0^{HP} \u003c \\omega_0^{LP}\\) and \\(\\omega_0^{HP} \u003c \\omega_0^{LP}\\)", "\\(\\omega_0^{HP} \u003c \\omega_0^{LP}\\) and \\(\\omega_0^{HP} > \\omega_0^{LP}\\)", "\\(\\omega_0^{HP} > \\omega_0^{LP}\\) and \\(\\omega_0^{HP} \u003c \\omega_0^{LP}\\)", "\\(\\omega_0^{HP} > \\omega_0^{LP}\\) and \\(\\omega_0^{HP} > \\omega_0^{LP}\\)"], "answer": 1, "solution": "Series (band-pass): passes only where both pass, needing \\(\\omega^{HP} \u003c \\omega \u003c \\omega^{LP}\\). Parallel (band-reject): rejects the band between the two cut-offs, which needs \\(\\omega^{LP} \u003c \\omega^{HP}\\).", "id": "q0095"}]};</script>
+<script>/* Cosmos: black hole + accretion disk + starfield, dust, nebulae, meteors. Three.js r128. */
+window.Cosmos = (function () {
+  const api = { setMode() {}, ready: false };
+  const canvas = document.getElementById("cosmos");
+  if (!window.THREE || !canvas) { document.documentElement.classList.add("no-webgl"); return api; }
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" }); }
+  catch (e) { document.documentElement.classList.add("no-webgl"); return api; }
+
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const small = Math.min(innerWidth, innerHeight) < 700;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75));
+  renderer.setClearColor(0x03040b, 1);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 600);
+  camera.position.set(0, 1.4, 12);
+
+  const NOISE = `
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
+    float noise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.0-2.0*f);
+      return mix(mix(hash(i),hash(i+vec2(1,0)),u.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x), u.y); }
+    float fbm(vec2 p){ float v=0.0, a=0.5; for(int i=0;i<4;i++){ v+=a*noise(p); p*=2.03; a*=0.5; } return v; }`;
+
+  // ---------- black hole group ----------
+  const hole = new THREE.Group();
+  scene.add(hole);
+  const uni = { uTime: { value: 0 }, uIntensity: { value: 1 } };
+
+  const diskMat = (inner, outer, alphaMul) => new THREE.ShaderMaterial({
+    uniforms: { ...uni, uInner: { value: inner }, uOuter: { value: outer }, uAlpha: { value: alphaMul } },
+    vertexShader: `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader: `uniform float uTime,uInner,uOuter,uAlpha,uIntensity; varying vec2 vP; ${NOISE}
+      void main(){
+        float r = length(vP); float a = atan(vP.y, vP.x);
+        float t = clamp((r-uInner)/(uOuter-uInner), 0.0, 1.0);
+        float spin = uTime * 0.55 / (0.25 + t);
+        vec2 q = vec2(cos(a + spin), sin(a + spin)) * (2.0 + t*5.0);
+        float streak = fbm(q * 1.4 + vec2(t*9.0, 0.0));
+        float bands = 0.55 + 0.45*sin(t*42.0 + streak*6.0);
+        vec3 hot = vec3(1.0, 0.93, 0.78), amber = vec3(1.0, 0.62, 0.22), violet = vec3(0.62, 0.36, 1.0), cyan = vec3(0.25, 0.85, 1.0);
+        vec3 col = mix(hot, amber, smoothstep(0.0, 0.25, t));
+        col = mix(col, violet, smoothstep(0.25, 0.7, t));
+        col = mix(col, cyan, smoothstep(0.7, 1.0, t));
+        float edge = smoothstep(0.0, 0.06, t) * (1.0 - smoothstep(0.55, 1.0, t));
+        float doppler = 0.75 + 0.45 * sin(a + 0.6);
+        float alpha = edge * (0.35 + 0.9*streak) * bands * doppler * uAlpha * uIntensity;
+        gl_FragColor = vec4(col * (1.2 + streak), alpha);
+      }`,
+    transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+  });
+
+  const disk = new THREE.Mesh(new THREE.RingGeometry(1.45, 5.2, 160, 1), diskMat(1.45, 5.2, 1.0));
+  disk.rotation.x = -Math.PI / 2 + 0.3;
+  hole.add(disk);
+  // lensed image of the far side of the disk, arcing over and under the shadow
+  const lens = new THREE.Mesh(new THREE.RingGeometry(1.18, 2.4, 160, 1), diskMat(1.18, 2.4, 0.55));
+  lens.position.z = -0.4;
+  hole.add(lens);
+
+  const shadow = new THREE.Mesh(new THREE.SphereGeometry(1.08, 48, 48), new THREE.MeshBasicMaterial({ color: 0x000000 }));
+  hole.add(shadow);
+  const photon = new THREE.Mesh(new THREE.RingGeometry(1.08, 1.16, 128), new THREE.ShaderMaterial({
+    uniforms: uni,
+    vertexShader: `varying vec2 vP; void main(){ vP=position.xy; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);} `,
+    fragmentShader: `uniform float uTime,uIntensity; varying vec2 vP; void main(){ float a=atan(vP.y,vP.x);
+      float g = 0.65 + 0.35*sin(a*3.0 + uTime*1.3); gl_FragColor = vec4(vec3(1.0,0.82,0.55)*g*1.6, 0.9*uIntensity); }`,
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+  }));
+  photon.position.z = 0.02;
+  hole.add(photon);
+
+  function glowTexture(stops) {
+    const c = document.createElement("canvas"); c.width = c.height = 256;
+    const g = c.getContext("2d"), gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    stops.forEach(([o, col]) => gr.addColorStop(o, col));
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    return new THREE.CanvasTexture(c);
+  }
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: glowTexture([[0, "rgba(255,190,110,0.0)"], [0.28, "rgba(255,170,90,0.0)"], [0.34, "rgba(255,170,90,0.55)"], [0.5, "rgba(157,108,255,0.22)"], [1, "rgba(60,40,140,0)"]]),
+    blending: THREE.AdditiveBlending, depthWrite: false, transparent: true,
+  }));
+  halo.scale.set(7.4, 7.4, 1);
+  halo.position.z = -0.6;
+  hole.add(halo);
+
+  // spiralling dust in the disk plane (Keplerian speed computed in the shader)
+  const DUST = small ? 900 : 1800;
+  const dg = new THREE.BufferGeometry();
+  const dr = new Float32Array(DUST), dth = new Float32Array(DUST), dh = new Float32Array(DUST), dpos = new Float32Array(DUST * 3);
+  for (let i = 0; i < DUST; i++) { dr[i] = 1.6 + Math.pow(Math.random(), 1.6) * 6.5; dth[i] = Math.random() * 6.283; dh[i] = (Math.random() - 0.5) * 0.18 * dr[i] / 3; }
+  dg.setAttribute("position", new THREE.BufferAttribute(dpos, 3));
+  dg.setAttribute("aR", new THREE.BufferAttribute(dr, 1));
+  dg.setAttribute("aTh", new THREE.BufferAttribute(dth, 1));
+  dg.setAttribute("aH", new THREE.BufferAttribute(dh, 1));
+  const dust = new THREE.Points(dg, new THREE.ShaderMaterial({
+    uniforms: uni,
+    vertexShader: `attribute float aR,aTh,aH; uniform float uTime; varying float vR;
+      void main(){ float th = aTh + uTime * 1.6 / pow(aR, 1.5); vec3 p = vec3(cos(th)*aR, aH, sin(th)*aR); vR = aR;
+        vec4 mv = modelViewMatrix*vec4(p,1.0); gl_PointSize = min(5.0, (1.0 + 1.4/aR) * (34.0 / -mv.z)); gl_Position = projectionMatrix*mv; }`,
+    fragmentShader: `uniform float uIntensity; varying float vR; void main(){ vec2 c=gl_PointCoord-0.5; float d=length(c); if(d>0.5) discard;
+      vec3 col = mix(vec3(1.0,0.75,0.45), vec3(0.55,0.6,1.0), smoothstep(2.0,7.0,vR));
+      gl_FragColor = vec4(col, (1.0-d*2.0)*0.75*uIntensity); }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  dust.rotation.x = 0.3;
+  hole.add(dust);
+
+  // ---------- starfield ----------
+  const STARS = small ? 2200 : 4200;
+  const sg = new THREE.BufferGeometry();
+  const sp = new Float32Array(STARS * 3), sc = new Float32Array(STARS * 3), ss = new Float32Array(STARS), sph = new Float32Array(STARS);
+  const palette = [[1, 1, 1], [0.75, 0.85, 1], [1, 0.85, 0.65], [0.7, 0.95, 1], [0.85, 0.75, 1]];
+  for (let i = 0; i < STARS; i++) {
+    const r = 70 + Math.random() * 180, u = Math.random() * 2 - 1, th = Math.random() * 6.283, s = Math.sqrt(1 - u * u);
+    sp.set([r * s * Math.cos(th), r * u, r * s * Math.sin(th) - 40], i * 3);
+    sc.set(palette[(Math.random() * palette.length) | 0], i * 3);
+    ss[i] = Math.random() < 0.04 ? 3.2 + Math.random() * 2 : 0.8 + Math.random() * 1.6;
+    sph[i] = Math.random() * 6.283;
+  }
+  sg.setAttribute("position", new THREE.BufferAttribute(sp, 3));
+  sg.setAttribute("color", new THREE.BufferAttribute(sc, 3));
+  sg.setAttribute("aSize", new THREE.BufferAttribute(ss, 1));
+  sg.setAttribute("aPh", new THREE.BufferAttribute(sph, 1));
+  const stars = new THREE.Points(sg, new THREE.ShaderMaterial({
+    uniforms: uni,
+    vertexShader: `attribute float aSize,aPh; attribute vec3 color; uniform float uTime; varying vec3 vC; varying float vTw;
+      void main(){ vC=color; vTw = 0.6 + 0.4*sin(uTime*1.7 + aPh); vec4 mv=modelViewMatrix*vec4(position,1.0);
+        gl_PointSize = aSize * (260.0 / -mv.z) * vTw; gl_Position = projectionMatrix*mv; }`,
+    fragmentShader: `varying vec3 vC; varying float vTw; void main(){ vec2 c=gl_PointCoord-0.5; float d=length(c); if(d>0.5) discard;
+      float core = smoothstep(0.5,0.0,d); gl_FragColor = vec4(vC, core*core*vTw); }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  scene.add(stars);
+
+  // ---------- nebulae ----------
+  const nebulae = new THREE.Group();
+  [["rgba(157,108,255,0.28)", -60, 22, -120, 120], ["rgba(63,224,255,0.16)", 70, -30, -140, 140], ["rgba(255,90,170,0.13)", 30, 45, -160, 110], ["rgba(80,110,255,0.18)", -40, -50, -130, 130]]
+    .forEach(([col, x, y, z, s]) => {
+      const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture([[0, col], [0.6, col.replace(/[\d.]+\)$/, "0.05)")], [1, "rgba(0,0,0,0)"]]), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+      m.position.set(x, y, z); m.scale.set(s, s * 0.7, 1); nebulae.add(m);
+    });
+  scene.add(nebulae);
+
+  // ---------- meteors ----------
+  const meteorTex = (() => {
+    const c = document.createElement("canvas"); c.width = 256; c.height = 8;
+    const g = c.getContext("2d"), gr = g.createLinearGradient(0, 0, 256, 0);
+    gr.addColorStop(0, "rgba(255,255,255,0)"); gr.addColorStop(0.85, "rgba(170,230,255,0.7)"); gr.addColorStop(1, "rgba(255,255,255,1)");
+    g.fillStyle = gr; g.fillRect(0, 2, 256, 4); return new THREE.CanvasTexture(c);
+  })();
+  const meteors = [0, 1, 2].map(() => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(9, 0.07), new THREE.MeshBasicMaterial({ map: meteorTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 }));
+    m.userData = { life: 0, v: new THREE.Vector3() }; scene.add(m); return m;
+  });
+  let nextMeteor = 2;
+  function spawnMeteor() {
+    const m = meteors.find((x) => x.userData.life <= 0); if (!m) return;
+    const z = -30 - Math.random() * 30;
+    m.position.set((Math.random() - 0.3) * 60, 12 + Math.random() * 14, z);
+    const ang = Math.PI + 0.35 + Math.random() * 0.35;
+    m.userData.v.set(Math.cos(ang) * 38, -Math.sin(Math.abs(ang - Math.PI)) * 38 * 0.6, 0);
+    m.rotation.z = Math.atan2(m.userData.v.y, m.userData.v.x);
+    m.userData.life = 1;
+  }
+
+  // ---------- modes ----------
+  const modes = {
+    hero: { x: 0, y: 2.6, s: 1.0, intensity: 1.0, speed: 1.0 },
+    app: { x: 7.5, y: 2.2, s: 0.75, intensity: 0.65, speed: 0.6 },
+    exam: { x: 9.5, y: 3.5, s: 0.6, intensity: 0.32, speed: 0.25 },
+  };
+  let target = modes.hero;
+  const cur = { ...modes.hero };
+  api.setMode = (m) => { target = modes[m] || modes.app; };
+
+  let px = 0, py = 0;
+  addEventListener("pointermove", (e) => { px = e.clientX / innerWidth - 0.5; py = e.clientY / innerHeight - 0.5; }, { passive: true });
+
+  function resize() {
+    const w = innerWidth, h = innerHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    camera.fov = w < h ? 72 : 55; camera.updateProjectionMatrix();
+  }
+  addEventListener("resize", resize); resize();
+
+  let t = 0, last = performance.now(), running = true;
+  document.addEventListener("visibilitychange", () => { running = !document.hidden; if (running) { last = performance.now(); requestAnimationFrame(frame); } });
+  function frame(now) {
+    if (!running) return;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const k = 1 - Math.pow(0.02, dt);
+    for (const key of ["x", "y", "s", "intensity", "speed"]) cur[key] += (target[key] - cur[key]) * k;
+    const portrait = innerWidth < innerHeight;
+    t += dt * cur.speed * (reduce ? 0.15 : 1);
+    uni.uTime.value = t; uni.uIntensity.value = cur.intensity;
+    hole.position.set(portrait ? cur.x * 0.25 : cur.x, portrait ? cur.y + 0.8 : cur.y, 0);
+    hole.scale.setScalar(portrait ? cur.s * 0.8 : cur.s);
+    lens.lookAt(camera.position); photon.lookAt(camera.position); halo.position.z = -0.6;
+    stars.rotation.y = t * 0.006; nebulae.rotation.z = t * 0.004;
+    camera.position.x += (px * 1.4 - camera.position.x) * 0.03;
+    camera.position.y += (1.4 - py * 1.0 - camera.position.y) * 0.03;
+    camera.lookAt(0, 1.2, 0);
+    if (!reduce) {
+      nextMeteor -= dt;
+      if (nextMeteor <= 0) { spawnMeteor(); nextMeteor = 3 + Math.random() * 6; }
+      meteors.forEach((m) => {
+        if (m.userData.life <= 0) { m.material.opacity = 0; return; }
+        m.userData.life -= dt * 0.9;
+        m.position.addScaledVector(m.userData.v, dt);
+        m.material.opacity = Math.sin(Math.max(0, m.userData.life) * Math.PI) * cur.intensity;
+      });
+    }
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  api.ready = true;
+  return api;
+})();
+</script>
+<script>(function () {
+  "use strict";
+  const MODE = window.EH_MODE || "demo";
+  const app = document.getElementById("app");
+  const $ = (s, el) => (el || document).querySelector(s);
+  const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = (s) => esc(s).replace(/\n/g, "<br>");
+  const L = ["A", "B", "C", "D"];
+  const mem = {};
+  const store = {
+    get(k) { try { const v = localStorage.getItem(k); return v === null ? (mem[k] ?? null) : v; } catch { return mem[k] ?? null; } },
+    set(k, v) { mem[k] = v; try { localStorage.setItem(k, v); } catch {} },
+    del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch {} },
+  };
+  const randHex = (n) => { const a = new Uint8Array(n); crypto.getRandomValues(a); return Array.from(a, (b) => b.toString(16).padStart(2, "0")).join(""); };
+  const when = (ms) => new Date(ms).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const mmss = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0"); };
+  const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  function upiLink(amount) {
+    const st = S.status || {};
+    if (!st.upiId) return "";
+    return `upi://pay?pa=${encodeURIComponent(st.upiId).replace(/%40/g, "@")}&pn=${encodeURIComponent(st.ownerName || "Event Horizon")}&am=${amount}.00&cu=INR&tn=${encodeURIComponent("Event Horizon paper")}`;
+  }
+  function paintHowQR() {
+    const link = upiLink((S.status || {}).price || 10);
+    $$(".how-qr").forEach((el) => { if (!el.childElementCount && link && window.QRCode) new window.QRCode(el, { text: link, width: 168, height: 168 }); });
+  }
+  function howItWorks(inModal) {
+    const st = S.status || {}, price = st.price || 10, owner = esc(st.ownerName || "your mentor");
+    const neg = st.negative === 0 ? "no negative marking" : st.negative === 0.25 ? "−¼ for a wrong answer" : "−⅓ for a wrong answer";
+    const steps = [
+      ["Get your passkey", `${owner} creates your account and sends you a passkey like <span class="num">EH-XXXX-XXXX-XXXX-XXXX</span> on WhatsApp. Type it on the first screen. It works on one device.`],
+      ["Build a paper", "Pick chapters from one subject or mix all 9 subjects. Choose 1 to 40 questions and a timer: none, 1.5 or 3 minutes per question."],
+      [`Pay ₹${price} for the attempt`, `Each paper uses 1 attempt. Pay ₹${price} with the UPI QR, then type the 12-digit UTR from your payment receipt. The attempt unlocks when ${owner} confirms the payment.`],
+      ["Solve it like the exam", `Question palette, mark for review, autosave and auto-submit when time runs out. +1 for a correct answer, ${neg}.`],
+      ["See every solution", "Your score, accuracy and a subject-wise breakdown, then a full worked solution for every question. Filter to the ones you got wrong or skipped."],
+    ];
+    const admin = [
+      ["Students", "Create a student, copy the passkey once, share it on WhatsApp. Pause, reset the device or issue a new passkey any time."],
+      ["Payments", `Each UTR a student sends waits here. Match it with your UPI app, then Approve: the student gets 1 attempt.`],
+      ["Free attempts", "Add attempts by hand for cash payments or free trials."],
+      ["Questions", "Add questions one by one or import many as JSON. Every question needs 4 options, the answer and a solution."],
+      ["Settings", "UPI ID, contact details, negative marking and the one-device lock."],
+    ];
+    return `<section class="how ${inModal ? "in-modal" : ""}" id="how" aria-labelledby="howTitle">
+      <h2 id="howTitle" class="how-title">How Event Horizon works</h2>
+      <p class="how-lead">A passkey from ${owner}, ₹${price} per paper, and a worked solution for every question once you submit.</p>
+      <div class="how-grid">
+        <div class="panel pad"><h3 class="how-h">For students</h3><ol class="how-steps">${steps.map(([t, d], i) => `<li><span class="how-n num">${i + 1}</span><div><b>${t}</b><p>${d}</p></div></li>`).join("")}</ol></div>
+        <div class="how-side">
+          <div class="panel pad pay-card"><h3 class="how-h">Payment method</h3>
+            ${st.upiId ? `<div class="how-qr qr" aria-label="UPI QR code for ₹${price}"></div>
+            <dl class="pay-dl"><dt>UPI ID</dt><dd class="num">${esc(st.upiId)}</dd><dt>Name</dt><dd>${owner}</dd><dt>Amount</dt><dd>₹${price} per paper attempt</dd></dl>
+            <ol class="pay-steps"><li>Scan with any UPI app: Google Pay, PhonePe, Paytm or BHIM.</li><li>Pay ₹${price}.</li><li>Copy the 12-digit UTR (UPI reference) from the receipt.</li><li>In Event Horizon, start a paper, paste the UTR and tap <b>Send for approval</b>.</li></ol>
+            ${st.demo ? `<p class="demo-warn">On this demo page, nothing reaches ${owner}: don't send real money here.</p>` : ""}
+            <p class="faint" style="font-size:13px;margin:8px 0 0">Inside the Play Store app there is no payment screen (a Google Play rule). Pay on the website; your attempts appear in the app automatically.</p>`
+            : `<p class="muted">Ask ${owner} to add attempts to your account.</p>`}
+          </div>
+          <div class="panel pad"><h3 class="how-h">For the admin</h3><ul class="how-admin">${admin.map(([t, d]) => `<li><b>${t}</b><p>${d}</p></li>`).join("")}</ul></div>
+        </div>
+      </div>
+      ${st.demo && !inModal ? `<p class="how-try">Try it now: use <b>Enter as student</b> at the top, build a paper, send any 12 digits as the UTR, then open the admin console and approve it under <b>Payments</b>.</p>` : ""}
+    </section>`;
+  }
+  function contactLine(prefix) {
+    const st = S.status || {};
+    const ph = String(st.contactPhone || "").replace(/[^0-9+]/g, "");
+    const wa = ph.replace(/^\+/, "").length === 10 ? "91" + ph : ph.replace(/^\+/, "");
+    const parts = [];
+    if (ph) parts.push(`Call <a href="tel:${esc(ph)}">${esc(st.contactPhone)}</a>`, `<a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>`);
+    if (/^https:\/\//.test(st.website || "")) parts.push(`<a href="${esc(st.website)}" target="_blank" rel="noopener">Website</a>`);
+    if (!parts.length) return "";
+    return (prefix ? esc(prefix) + " " : st.ownerName ? `${esc(st.ownerName)}: ` : "") + parts.join(" · ");
+  }
+
+  // ---------- backend ----------
+  let demoCore = null;
+  async function makeDemoCore() {
+    let secret = store.get("eh_demo_secret");
+    if (!secret) { secret = randHex(32); store.set("eh_demo_secret", secret); }
+    let hmac;
+    if (window.crypto && crypto.subtle) {
+      const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+      hmac = async (s) => Array.from(new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(s))), (b) => b.toString(16).padStart(2, "0")).join("");
+    } else {
+      hmac = async (s) => { let h1 = 0x811c9dc5, h2 = 0x1505; const x = secret + s; for (let i = 0; i < x.length; i++) { h1 = Math.imul(h1 ^ x.charCodeAt(i), 16777619); h2 = (h2 * 33) ^ x.charCodeAt(i); } return (h1 >>> 0).toString(16) + (h2 >>> 0).toString(16); };
+    }
+    return window.EHCore.createCore({
+      load: async () => { const s = store.get("eh_demo_v2_db"); return s ? JSON.parse(s) : null; },
+      save: async (db) => store.set("eh_demo_v2_db", JSON.stringify(db)),
+      hmac, randomHex: randHex, demo: true, seed: window.EH_SEED,
+    });
+  }
+  const api = {
+    token: store.get("eh_token"),
+    async call(op, args) {
+      args = args || {};
+      if (MODE === "demo") {
+        try { return await demoCore.call(op, { ...args, token: this.token }); }
+        catch (e) { if (e.status === 401 && op !== "adminLogin" && op !== "studentLogin") sessionEnded(e.message); throw e; }
+      }
+      let r, j;
+      try {
+        r = await fetch("api/rpc", { method: "POST", headers: { "Content-Type": "application/json", ...(this.token ? { Authorization: "Bearer " + this.token } : {}) }, body: JSON.stringify({ op, args }) });
+        j = await r.json();
+      } catch { throw Object.assign(new Error("Can't reach the server. Check your connection and try again."), { status: 0 }); }
+      if (!r.ok) {
+        const e = Object.assign(new Error(j.error || "Something went wrong."), { status: r.status, code: j.code });
+        if (r.status === 401 && op !== "adminLogin" && op !== "studentLogin") sessionEnded(e.message);
+        throw e;
+      }
+      return j.data;
+    },
+    setToken(t) { this.token = t; t ? store.set("eh_token", t) : store.del("eh_token"); },
+  };
+  function deviceId() { let d = store.get("eh_device"); if (!d) { d = randHex(16); store.set("eh_device", d); } return d; }
+
+  // ---------- helpers ----------
+  const S = { me: null, status: null, catalog: [], sel: new Set(), open: new Set(), count: 10, mpq: 3, history: [], active: null, exam: null, adminTab: "overview" };
+  let ACT = {};
+  app.addEventListener("click", (e) => { const el = e.target.closest("[data-act]"); if (!el) return; if (el.dataset.act === "howModal") { e.preventDefault(); return openHow(); } if (ACT[el.dataset.act]) { e.preventDefault(); ACT[el.dataset.act](el, e); } });
+  function openHow() {
+    modal(`${howItWorks(true)}<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary" data-act="close">Close</button></div>`, { wide: true, acts: { close: closeModal } });
+    paintHowQR();
+  }
+  document.addEventListener("click", (e) => { const el = e.target.closest(".modal-back [data-act]"); if (el && MACT[el.dataset.act]) { e.preventDefault(); MACT[el.dataset.act](el, e); } });
+  let MACT = {};
+
+  function toast(msg, kind) {
+    const t = document.createElement("div"); t.className = "toast " + (kind || ""); t.textContent = msg;
+    $("#toast").appendChild(t); setTimeout(() => t.remove(), 4200);
+  }
+  function typeset(el) {
+    if (!el) return;
+    const MJ = window.MathJax;
+    if (MJ && MJ.typesetPromise) { if (MJ.typesetClear) MJ.typesetClear([el]); MJ.typesetPromise([el]).catch(() => {}); }
+    else (window.__mjQueue = window.__mjQueue || []).push(el);
+  }
+  function modal(html, opts) {
+    closeModal();
+    const back = document.createElement("div");
+    back.className = "modal-back"; back.id = "modalBack"; if (opts && opts.sticky) back.dataset.sticky = "1";
+    back.innerHTML = `<div class="modal ${opts && opts.wide ? "wide" : ""}" role="dialog" aria-modal="true">${html}</div>`;
+    back.addEventListener("mousedown", (e) => { if (e.target === back && !(opts && opts.sticky)) closeModal(); });
+    document.body.appendChild(back);
+    MACT = (opts && opts.acts) || {};
+    const f = back.querySelector("input,textarea,select,button.primary"); if (f) setTimeout(() => f.focus(), 30);
+    typeset(back);
+    return back;
+  }
+  function closeModal() { const m = $("#modalBack"); if (m) m.remove(); MACT = {}; }
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#modalBack") && !$("#modalBack").dataset.sticky) closeModal(); });
+  function confirmBox(title, body, ok, danger) {
+    return new Promise((res) => {
+      modal(`<h2>${esc(title)}</h2><p class="muted">${body}</p><div class="row" style="justify-content:flex-end;margin-top:18px">
+        <button class="btn ghost" data-act="no">Cancel</button><button class="btn ${danger ? "danger" : "primary"}" data-act="yes">${esc(ok)}</button></div>`,
+      { acts: { yes: () => { closeModal(); res(true); }, no: () => { closeModal(); res(false); } } });
+    });
+  }
+  async function busy(btn, fn) {
+    if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; }
+    try { return await fn(); }
+    finally { if (btn && btn.isConnected) { btn.disabled = false; } }
+  }
+  function loadScript(src) {
+    return new Promise((res, rej) => { if ($(`script[src="${src}"]`)) return res(); const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error("Could not load the payment window. Check your connection.")); document.head.appendChild(s); });
+  }
+  function sessionEnded(msg) {
+    api.setToken(null); S.me = null; stopExam(); closeModal(); renderLogin(); toast(msg || "Sign in again.", "bad");
+  }
+  const subjName = (code) => (S.catalog.find((s) => s.code === code) || {}).name || code;
+  const chapName = (id) => { for (const s of S.catalog) for (const c of s.chapters) if (c.id === id) return c.name; return id; };
+
+  // ================= LOGIN =================
+  function renderLogin(adminMode) {
+    window.Cosmos.setMode("hero");
+    const st = S.status || {};
+    const setup = adminMode && st.demo && !st.adminReady;
+    app.innerHTML = `
+      <main class="hero">
+        <div class="hero-inner">
+          <h1 class="wordmark">Event Horizon</h1>
+          <p class="tagline">${adminMode ? (setup ? "Create the admin key you'll use to issue student passkeys." : "Admin sign-in") : "GATE and CSIR-NET physics PYQs, with full solutions. Enter the passkey your mentor gave you."}</p>
+          <form id="loginForm" autocomplete="off">
+            <div class="keybox">
+              <label class="sr" for="pk">${adminMode ? "Admin key" : "Passkey"}</label>
+              <input id="pk" ${adminMode ? 'type="password" placeholder="Admin key"' : 'placeholder="EH-XXXX-XXXX-XXXX-XXXX" maxlength="23"'} spellcheck="false" autocapitalize="characters">
+              <button class="btn primary" id="loginBtn">${setup ? "Create" : "Enter"}</button>
+            </div>
+            ${setup ? `<div class="keybox" style="margin-top:10px"><label class="sr" for="pk2">Repeat admin key</label><input id="pk2" type="password" placeholder="Repeat admin key"></div>` : ""}
+            <p class="err" id="loginErr" role="alert"></p>
+          </form>
+          <div class="links"><button class="linkbtn" data-act="swap">${adminMode ? "Student sign-in" : "Admin sign-in"}</button> · <button class="linkbtn" data-act="how">How it works</button></div>
+          ${S.demoCreds ? `<section class="demo-card">
+            <h2>Try the demo</h2>
+            <div class="demo-row"><div><div class="muted">Student passkey</div><div class="num demo-key">${esc(S.demoCreds.passkey)}</div></div><button class="btn primary" data-act="demoStudent">Enter as student</button></div>
+            <div class="demo-row"><div><div class="muted">Admin key</div><div class="num demo-key">${esc(S.demoCreds.adminKey)}</div></div><button class="btn" data-act="demoAdmin">Open admin console</button></div>
+            <p class="faint" style="font-size:13px;margin:10px 0 0">The demo student starts with 3 free attempts; after that, use the simulated ₹10 payment. <button class="linkbtn" data-act="demoReset">Reset demo</button></p>
+          </section>` : ""}
+          ${!adminMode && contactLine() ? `<p class="contact">Want access to the live app? ${contactLine()}</p>` : ""}
+        </div>
+        ${st.demo ? `<p class="preview-note">Demo: everything you do is saved only in this browser, and payments are simulated.</p>` : ""}
+      </main>${howItWorks(false)}`;
+    const demoLogin = async (op, args, btn) => busy(btn, async () => {
+      try { const r = await api.call(op, args); api.setToken(r.token); S.me = await api.call("me"); route(); }
+      catch (ex) { $("#loginErr").textContent = ex.message; }
+    });
+    paintHowQR();
+    ACT = {
+      how: () => { const h = $("#how"); if (h) h.scrollIntoView({ behavior: "smooth", block: "start" }); },
+      swap: () => renderLogin(!adminMode),
+      demoStudent: (el) => demoLogin("studentLogin", { passkey: S.demoCreds.passkey, deviceId: deviceId() }, el),
+      demoAdmin: (el) => demoLogin("adminLogin", { key: S.demoCreds.adminKey }, el),
+      demoReset: async () => {
+        if (!(await confirmBox("Reset the demo?", "This clears the demo students, payments and results saved in this browser.", "Reset demo", true))) return;
+        store.del("eh_demo_v2_db"); api.setToken(null); S.me = null; S.sel.clear(); boot();
+      },
+    };
+    const pk = $("#pk");
+    if (!adminMode) pk.addEventListener("input", () => {
+      let v = pk.value.toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^EH/, "").slice(0, 16);
+      pk.value = v ? "EH-" + v.match(/.{1,4}/g).join("-") : "";
+    });
+    $("#loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const err = $("#loginErr"); err.textContent = "";
+      const val = pk.value.trim();
+      if (!val) { err.textContent = adminMode ? "Enter the admin key." : "Enter your passkey."; return; }
+      await busy($("#loginBtn"), async () => {
+        try {
+          let r;
+          if (setup) {
+            if (val !== $("#pk2").value) { err.textContent = "The two keys don't match."; return; }
+            r = await api.call("adminSetup", { key: val });
+            S.status.adminReady = true;
+          } else if (adminMode) r = await api.call("adminLogin", { key: val });
+          else r = await api.call("studentLogin", { passkey: val, deviceId: deviceId() });
+          api.setToken(r.token);
+          S.me = await api.call("me");
+          route();
+        } catch (ex) { err.textContent = ex.message; }
+      });
+    });
+  }
+
+  // ================= STUDENT HOME =================
+  function topBar(extra) {
+    const me = S.me;
+    return `<header class="top"><div class="brand"><i aria-hidden="true"></i>Event Horizon</div><span class="spacer"></span>${extra || ""}
+      ${me && me.role === "student" ? `<span class="pill" title="Paid attempts you can use">Attempts <b>${me.credits}</b></span><span class="hide-sm muted">${esc(me.name)}</span>` : ""}
+      ${S.status && S.status.demo ? `<span class="pill demo-pill">Demo</span>` : ""}
+      ${me && me.role === "admin" ? `<span class="pill">Admin</span>` : ""}
+      <button class="btn small ghost hide-xs" data-act="howModal">How it works</button>
+      <button class="btn small ghost" data-act="logout">Sign out</button></header>`;
+  }
+  async function logout() {
+    try { await api.call("logout"); } catch {}
+    api.setToken(null); S.me = null; S.sel.clear(); renderLogin();
+  }
+
+  async function renderStudentHome() {
+    window.Cosmos.setMode("app");
+    app.innerHTML = topBar() + `<div class="wrap"><p class="muted">Loading your papers…</p></div>`;
+    ACT = { logout };
+    try {
+      const [me, cat, hist] = await Promise.all([api.call("me"), api.call("catalog"), api.call("listAttempts")]);
+      S.me = me; S.catalog = cat; S.history = hist;
+      S.active = hist.find((h) => h.status === "active") || null;
+    } catch (e) { if (S.me) app.innerHTML = topBar() + `<div class="wrap"><p class="err">${esc(e.message)}</p></div>`; return; }
+    const total = S.catalog.reduce((n, s) => n + s.chapters.reduce((m, c) => m + c.count, 0), 0);
+    app.innerHTML = topBar() + `
+      <div class="wrap">
+        ${S.active ? `<section class="panel pad row" style="margin-bottom:22px;border-color:var(--amber)"><div><h2 class="section-title">You have a paper in progress</h2><p class="muted" style="margin:0">${plural(S.active.count, "question")}, started ${when(S.active.createdAt)}. Resume it before starting another.</p></div><span class="spacer"></span><button class="btn primary" data-act="resume">Resume paper</button></section>` : ""}
+        ${S.me.pendingPayments ? `<p class="pill" style="margin:0 0 18px">${plural(S.me.pendingPayments, "UPI payment")} waiting for admin approval</p>` : ""}
+        <div class="builder">
+          <section class="panel pad">
+            <div class="row" style="align-items:flex-start">
+              <div><h2 class="section-title">Build a paper</h2><p class="muted" style="margin:0 0 10px">Pick chapters from one subject or mix several. ${total} questions in the bank.</p></div>
+              <span class="spacer"></span>
+              <button class="btn small ghost" data-act="selectAll">Select everything</button>
+              <button class="btn small ghost" data-act="clearSel">Clear</button>
+            </div>
+            <div id="subjects"></div>
+          </section>
+          <aside class="side">
+            <section class="panel pad" id="paperCfg"></section>
+            <section class="panel pad history"><h2 class="section-title" style="margin-bottom:6px">Your papers</h2><div id="hist"></div></section>
+          </aside>
+        </div>
+        ${contactLine() ? `<footer class="site-foot">${contactLine()}</footer>` : ""}
+      </div>`;
+    ACT = {
+      logout,
+      resume: () => openExamById(S.active.id),
+      selectAll: () => { S.catalog.forEach((s) => s.chapters.forEach((c) => c.count && S.sel.add(c.id))); paintBuilder(); },
+      clearSel: () => { S.sel.clear(); paintBuilder(); },
+      toggleOpen: (el) => { const c = el.dataset.code; S.open.has(c) ? S.open.delete(c) : S.open.add(c); paintBuilder(); },
+      toggleSubject: (el, e) => {
+        e.stopPropagation();
+        const s = S.catalog.find((x) => x.code === el.dataset.code);
+        const ids = s.chapters.filter((c) => c.count).map((c) => c.id);
+        const all = ids.every((id) => S.sel.has(id));
+        ids.forEach((id) => (all ? S.sel.delete(id) : S.sel.add(id)));
+        S.open.add(s.code); paintBuilder();
+      },
+      chip: (el) => { const id = el.dataset.id; S.sel.has(id) ? S.sel.delete(id) : S.sel.add(id); paintBuilder(); },
+      mpq: (el) => { S.mpq = Number(el.dataset.v); paintConfig(); },
+      start: (el) => startPaper(el),
+      review: (el) => openExamById(el.dataset.id),
+    };
+    if (!S.open.size && S.catalog[0]) S.open.add(S.catalog[0].code);
+    paintBuilder(); paintHistory();
+  }
+
+  function paintBuilder() {
+    $("#subjects").innerHTML = S.catalog.map((s) => {
+      const usable = s.chapters.filter((c) => c.count);
+      const n = usable.reduce((m, c) => m + c.count, 0);
+      const on = usable.filter((c) => S.sel.has(c.id)).length;
+      const state = on && on === usable.length ? "on" : on ? "part" : "";
+      return `<div class="subject ${S.open.has(s.code) ? "open" : ""}">
+        <div class="subj-head" data-act="toggleOpen" data-code="${s.code}" role="button" aria-expanded="${S.open.has(s.code)}" tabindex="0">
+          <button class="check ${state}" data-act="toggleSubject" data-code="${s.code}" aria-label="Select all of ${esc(s.name)}" ${n ? "" : "disabled"}>${state === "on" ? "✓" : ""}</button>
+          <h3>${esc(s.name)}</h3><span class="count">${plural(n, "question")}</span><span class="spacer"></span><span class="chev" aria-hidden="true">›</span>
+        </div>
+        <div class="chips">${s.chapters.map((c) => `<button class="chip ${S.sel.has(c.id) ? "on" : ""}" data-act="chip" data-id="${c.id}" ${c.count ? "" : "disabled"} aria-pressed="${S.sel.has(c.id)}">${esc(c.name)}<span class="n">${c.count}</span></button>`).join("")}</div>
+      </div>`;
+    }).join("");
+    $$(".subj-head").forEach((h) => h.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ACT.toggleOpen(h); } }));
+    paintConfig();
+  }
+  function available() {
+    let n = 0; S.catalog.forEach((s) => s.chapters.forEach((c) => { if (S.sel.has(c.id)) n += c.count; })); return n;
+  }
+  function paintConfig() {
+    const avail = available(), max = Math.min(S.status.maxQuestions || 40, avail);
+    if (max) S.count = Math.max(1, Math.min(S.count, max));
+    const mins = S.mpq ? Math.round(S.count * S.mpq) : 0;
+    const credits = S.me.credits;
+    $("#paperCfg").innerHTML = `
+      <div class="muted" style="font-size:14px">Questions in this paper</div>
+      <div class="row" style="align-items:baseline;margin:4px 0 10px"><span class="bignum" id="countNum">${max ? S.count : 0}</span><span class="muted">of ${avail} available${avail > 40 ? ", max 40" : ""}</span></div>
+      <label class="sr" for="countRange">Number of questions</label>
+      <input type="range" id="countRange" min="1" max="${Math.max(1, max)}" value="${max ? S.count : 1}" ${max ? "" : "disabled"}>
+      <div class="field" style="margin-top:16px"><label>Timer</label>
+        <div class="seg" role="group" aria-label="Timer">${[[0, "No timer"], [1.5, "1.5 min each"], [3, "3 min each"]].map(([v, t]) => `<button data-act="mpq" data-v="${v}" class="${S.mpq === v ? "on" : ""}" aria-pressed="${S.mpq === v}">${t}</button>`).join("")}</div>
+      </div>
+      <div class="kv"><span class="muted">Time allowed</span><span class="num">${mins ? mins + " min" : "Untimed"}</span></div>
+      <div class="kv"><span class="muted">Marking</span><span>+1 correct, ${negLabel()} wrong</span></div>
+      <div class="kv"><span class="muted">Cost</span><span>₹${S.status.price} per paper</span></div>
+      <button class="btn primary big" style="width:100%;margin-top:16px" data-act="start" ${max && !S.active ? "" : "disabled"}>${credits > 0 ? "Start paper (uses 1 attempt)" : `Pay ₹${S.status.price} and start`}</button>
+      <p class="err" id="startErr">${!avail ? "Pick at least one chapter to build a paper." : S.active ? "Finish your paper in progress first." : ""}</p>`;
+    const r = $("#countRange");
+    r.addEventListener("input", () => { S.count = Number(r.value); $("#countNum").textContent = S.count; });
+    r.addEventListener("change", paintConfig);
+  }
+  function negLabel() { const n = S.status.negative; return n === 0 ? "no negative" : n === 0.25 ? "−¼" : "−⅓"; }
+  function paintHistory() {
+    const done = S.history.filter((h) => h.status === "submitted");
+    $("#hist").innerHTML = done.length ? done.slice(0, 15).map((h) => `
+      <div class="item"><span class="scorebadge num">${h.score}<span class="faint" style="font-size:13px"> / ${h.count}</span></span>
+      <div style="flex:1;min-width:0"><div style="font-size:14.5px">${plural(h.count, "question")}, ${h.correct} correct</div><div class="faint" style="font-size:13px">${when(h.createdAt)}</div></div>
+      <button class="btn small ghost" data-act="review" data-id="${h.id}">Review</button></div>`).join("")
+      : `<p class="empty">Papers you finish will appear here with scores and solutions.</p>`;
+  }
+
+  async function startPaper(btn) {
+    const errEl = $("#startErr");
+    if (S.me.credits < 1) return openPay(() => startPaper());
+    await busy(btn, async () => {
+      try {
+        const at = await api.call("startAttempt", { chapters: Array.from(S.sel), count: S.count, minutesPerQuestion: S.mpq });
+        S.me.credits -= 1;
+        enterExam(at);
+      } catch (e) {
+        if (e.status === 402) return openPay(() => startPaper());
+        if (errEl) errEl.textContent = e.message;
+      }
+    });
+  }
+
+  // ================= PAYMENT =================
+  async function openPay(onPaid) {
+    let o;
+    try { o = await api.call("paymentOptions"); } catch (e) { return toast(e.message, "bad"); }
+    const upi = o.upiId ? `upi://pay?pa=${encodeURIComponent(o.upiId).replace(/%40/g, "@")}&pn=${encodeURIComponent(o.payeeName || "Event Horizon")}&am=${o.price}.00&cu=INR&tn=${encodeURIComponent("Event Horizon paper")}` : "";
+    const none = !o.razorpay && !o.upiId && !o.demo;
+    modal(`<h2>Pay ₹${o.price} for this paper</h2>
+      <p class="muted">Each paper attempt costs ₹${o.price}. Your paper starts as soon as the payment is confirmed.</p>
+      ${o.razorpay ? `<button class="btn primary big" style="width:100%;margin-top:8px" data-act="rzp">Pay ₹${o.price} with UPI, card or netbanking</button>` : ""}
+      ${o.demo ? `<button class="btn primary big" style="width:100%;margin-top:8px" data-act="demo">Simulate ₹${o.price} payment</button><p class="faint" style="font-size:13px;margin:8px 0 0">Demo shortcut: adds 1 attempt instantly, no money moves.</p>` : ""}
+      ${o.upiId ? `${o.razorpay || o.demo ? `<div class="divider">or pay by UPI and send the reference</div>` : ""}
+        ${o.demo ? `<p class="demo-warn">This is the real UPI QR (₹${o.price} to ${esc(o.payeeName || "the admin")}). In this demo, don't pay: type any 12 digits below to see how approval works.</p>` : ""}
+        <div id="qr" class="qr" aria-label="UPI QR code"></div>
+        <p style="text-align:center;margin:6px 0 14px"><a href="${esc(upi)}">Open in a UPI app</a> · <span class="muted">${esc(o.upiId)}</span></p>
+        <form id="utrForm"><div class="field"><label for="utr">12-digit UTR / UPI reference number</label><input class="input num" id="utr" inputmode="numeric" maxlength="12" placeholder="e.g. 412345678901"></div>
+        <button class="btn" style="width:100%">Send for approval</button><p class="err" id="utrErr"></p></form>
+        <p class="faint" style="font-size:13px">Your admin checks the payment and unlocks one attempt.</p>` : ""}
+      ${none ? `<p class="err">Payments aren't set up yet. Ask your admin to add an attempt to your account.</p>` : ""}
+      ${contactLine() ? `<p class="faint" style="font-size:13.5px;margin:14px 0 0">Payment problem? ${contactLine("")}</p>` : ""}
+      <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" data-act="close">Close</button></div>`,
+    { acts: {
+      close: closeModal,
+      demo: async (el) => busy(el, async () => { const r = await api.call("demoPay"); S.me.credits = r.credits; closeModal(); toast("Payment recorded.", "good"); onPaid && onPaid(); }),
+      rzp: async (el) => busy(el, async () => {
+        try {
+          await loadScript("https://checkout.razorpay.com/v1/checkout.js");
+          const ord = await api.call("createOrder");
+          const rz = new window.Razorpay({
+            key: ord.keyId, amount: ord.amount, currency: "INR", name: "Event Horizon", description: "One paper attempt", order_id: ord.orderId,
+            prefill: { name: ord.name }, theme: { color: "#3fe0ff" },
+            handler: async (resp) => {
+              try {
+                const r = await api.call("verifyPayment", { orderId: resp.razorpay_order_id, paymentId: resp.razorpay_payment_id, signature: resp.razorpay_signature });
+                S.me.credits = r.credits; closeModal(); toast("Payment confirmed.", "good"); onPaid && onPaid();
+              } catch (e) { toast(e.message, "bad"); }
+            },
+          });
+          rz.on("payment.failed", (r) => toast((r.error && r.error.description) || "Payment failed.", "bad"));
+          rz.open();
+        } catch (e) { toast(e.message, "bad"); }
+      }),
+    } });
+    if (o.upiId) {
+      if (window.QRCode) new window.QRCode($("#qr"), { text: upi, width: 180, height: 180 }); else $("#qr").remove();
+      $("#utrForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try { await api.call("submitUtr", { utr: $("#utr").value }); closeModal(); toast(S.status.demo ? "Sent. Sign out, open the admin console and approve it under Payments." : "Sent. Your attempt unlocks once the admin approves it.", "good"); if (S.me.role === "student") renderStudentHome(); }
+        catch (ex) { $("#utrErr").textContent = ex.message; }
+      });
+    }
+  }
+
+  // ================= EXAM =================
+  async function openExamById(id) {
+    try { const at = await api.call("getAttempt", { id }); at.status === "active" ? enterExam(at) : renderResult(at); }
+    catch (e) { toast(e.message, "bad"); }
+  }
+  function stopExam() {
+    if (S.exam) { clearInterval(S.exam.timer); clearTimeout(S.exam.saveT); document.removeEventListener("keydown", S.exam.keys); }
+    S.exam = null;
+  }
+  function enterExam(at) {
+    stopExam();
+    window.Cosmos.setMode("exam");
+    const skew = Date.now() - at.now;
+    S.exam = { at, idx: 0, answers: { ...at.answers }, marked: { ...at.marked }, seen: new Set(), deadline: at.deadline ? at.deadline + skew : null };
+    const ex = S.exam;
+    const firstOpen = at.questions.findIndex((q) => ex.answers[q.id] === undefined);
+    ex.idx = firstOpen > -1 ? firstOpen : 0;
+    app.innerHTML = `
+      <header class="top"><div class="brand"><i aria-hidden="true"></i><span class="hide-sm">Event Horizon</span></div>
+        <span class="muted hide-sm">${plural(at.questions.length, "question")}</span><span class="spacer"></span>
+        ${ex.deadline ? `<span class="timer" id="timer" aria-live="off">--:--</span>` : `<span class="muted">Untimed</span>`}
+        <button class="btn small ghost" data-act="exit">Save and exit</button>
+        <button class="btn small primary" data-act="submit">Submit</button></header>
+      <div class="progressbar"><i id="prog"></i></div>
+      <div class="wrap"><div class="exam">
+        <section class="panel pad" id="qpanel"></section>
+        <aside class="panel pad palette-panel" id="palPanel">
+          <div class="row" style="margin-bottom:12px"><h2 class="section-title">Questions</h2><span class="spacer"></span><span class="muted" id="ansCount"></span></div>
+          <div class="palette" id="palette"></div>
+          <div class="legend"><span class="l-ans">Answered</span><span class="l-mark">Marked for review</span><span>Not answered</span></div>
+          <button class="btn primary" style="width:100%;margin-top:18px" data-act="submit">Submit paper</button>
+        </aside>
+      </div></div>`;
+    ACT = {
+      exit: async () => { await saveNow(); stopExam(); renderStudentHome(); },
+      submit: () => confirmSubmit(),
+      go: (el) => { ex.idx = Number(el.dataset.i); $("#palPanel").classList.remove("open"); paintQ(); },
+      prev: () => { if (ex.idx > 0) { ex.idx--; paintQ(); } },
+      next: () => { if (ex.idx < at.questions.length - 1) { ex.idx++; paintQ(); } else confirmSubmit(); },
+      pick: (el) => { const q = at.questions[ex.idx]; ex.answers[q.id] = Number(el.dataset.o); changed(); paintQ(true); },
+      clear: () => { delete ex.answers[at.questions[ex.idx].id]; changed(); paintQ(true); },
+      mark: () => { const id = at.questions[ex.idx].id; ex.marked[id] ? delete ex.marked[id] : (ex.marked[id] = true); changed(); paintQ(true); },
+      pal: () => $("#palPanel").classList.toggle("open"),
+    };
+    ex.keys = (e) => {
+      if ($("#modalBack") || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+      const k = e.key.toLowerCase();
+      if (["1", "2", "3", "4", "a", "b", "c", "d"].includes(k)) { const o = "1234".includes(k) ? Number(k) - 1 : "abcd".indexOf(k); ACT.pick({ dataset: { o } }); }
+      else if (e.key === "ArrowRight") ACT.next(); else if (e.key === "ArrowLeft") ACT.prev(); else if (k === "m") ACT.mark();
+    };
+    document.addEventListener("keydown", ex.keys);
+    if (ex.deadline) { tick(); ex.timer = setInterval(tick, 1000); }
+    paintQ();
+  }
+  function tick() {
+    const ex = S.exam; if (!ex) return;
+    const left = (ex.deadline - Date.now()) / 1000;
+    const el = $("#timer"); if (!el) return;
+    el.textContent = mmss(left);
+    el.className = "timer" + (left < 60 ? " crit" : left < 300 ? " low" : "");
+    if (left <= 0) { clearInterval(ex.timer); toast("Time's up. Submitting your paper."); doSubmit(); }
+  }
+  function changed() {
+    const ex = S.exam; clearTimeout(ex.saveT); ex.saveT = setTimeout(saveNow, 1200);
+  }
+  async function saveNow() {
+    const ex = S.exam; if (!ex) return; clearTimeout(ex.saveT);
+    try { await api.call("saveProgress", { id: ex.at.id, answers: ex.answers, marked: ex.marked }); } catch {}
+  }
+  function paintQ(keepScroll) {
+    const ex = S.exam, at = ex.at, q = at.questions[ex.idx], n = at.questions.length;
+    ex.seen.add(q.id);
+    const sel = ex.answers[q.id];
+    const panel = $("#qpanel");
+    panel.innerHTML = `
+      <div class="qmeta"><span class="qnum">Question ${ex.idx + 1} of ${n}</span><span class="tag">${esc(q.source || "PYQ")}</span><span>${esc(subjName(q.subject))} · ${esc(chapName(q.chapter))}</span>
+        <span class="spacer"></span><button class="btn small ghost palette-toggle" data-act="pal">All questions</button></div>
+      <div class="qtext">${fmt(q.q)}</div>
+      <div class="opts" role="radiogroup" aria-label="Options">${q.options.map((o, i) => `<button class="opt ${sel === i ? "sel" : ""}" role="radio" aria-checked="${sel === i}" data-act="pick" data-o="${i}"><span class="letter">${L[i]}</span><span>${fmt(o)}</span></button>`).join("")}</div>
+      <div class="qactions">
+        <button class="btn" data-act="prev" ${ex.idx ? "" : "disabled"}>Previous</button>
+        <button class="btn ghost" data-act="mark">${ex.marked[q.id] ? "Unmark" : "Mark for review"}</button>
+        <button class="btn ghost" data-act="clear" ${sel === undefined ? "disabled" : ""}>Clear answer</button>
+        <span class="spacer"></span>
+        <button class="btn primary" data-act="next">${ex.idx === n - 1 ? "Finish" : "Next"}</button>
+      </div>
+      <p class="faint hide-sm" style="font-size:12.5px;margin:18px 0 0">Keys: 1–4 or A–D to answer, ← → to move, M to mark.</p>`;
+    typeset(panel);
+    const answered = Object.keys(ex.answers).length;
+    $("#ansCount").textContent = `${answered}/${n} answered`;
+    $("#prog").style.width = (answered / n) * 100 + "%";
+    $("#palette").innerHTML = at.questions.map((x, i) => `<button class="pbtn ${ex.answers[x.id] !== undefined ? "ans" : ""} ${ex.marked[x.id] ? "mark" : ""} ${i === ex.idx ? "cur" : ""}" data-act="go" data-i="${i}" aria-label="Question ${i + 1}">${i + 1}</button>`).join("");
+    if (!keepScroll) window.scrollTo({ top: 0 });
+  }
+  async function confirmSubmit() {
+    const ex = S.exam, n = ex.at.questions.length, a = Object.keys(ex.answers).length, m = Object.keys(ex.marked).length;
+    const ok = await confirmBox("Submit this paper?", `You answered ${a} of ${n}.${n - a ? ` ${plural(n - a, "question")} will count as skipped.` : ""}${m ? ` ${m} marked for review.` : ""} You'll see your score and every solution next.`, "Submit paper");
+    if (ok) doSubmit();
+  }
+  async function doSubmit() {
+    const ex = S.exam; if (!ex || ex.submitting) return; ex.submitting = true;
+    try {
+      const at = await api.call("submitAttempt", { id: ex.at.id, answers: ex.answers, marked: ex.marked });
+      stopExam(); renderResult(at);
+    } catch (e) { ex.submitting = false; toast(e.message, "bad"); }
+  }
+
+  // ================= RESULT =================
+  async function renderResult(at) {
+    window.Cosmos.setMode("app");
+    if (!S.catalog.length) { try { S.catalog = await api.call("catalog"); } catch {} }
+    const r = at.result, n = r.maxScore;
+    const C = 2 * Math.PI * 70;
+    const seg = (v, off, col) => `<circle cx="85" cy="85" r="70" fill="none" stroke="${col}" stroke-width="14" stroke-dasharray="${(v / n) * C} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 85 85)"/>`;
+    const acc = r.correct + r.wrong ? Math.round((r.correct / (r.correct + r.wrong)) * 100) : 0;
+    let filter = "all";
+    app.innerHTML = topBar() + `
+      <div class="wrap">
+        <section class="panel pad result-hero">
+          <svg class="ring" viewBox="0 0 170 170" role="img" aria-label="${r.correct} correct, ${r.wrong} wrong, ${r.skipped} skipped">
+            <circle cx="85" cy="85" r="70" fill="none" stroke="rgba(130,150,255,.14)" stroke-width="14"/>
+            ${seg(r.correct, 0, "#46e2a0")}${seg(r.wrong, (r.correct / n) * C, "#ff5d7d")}
+          </svg>
+          <div>
+            <div class="muted">Score</div>
+            <div class="score num">${r.score} <span class="faint" style="font-size:.45em">/ ${n}</span></div>
+            <div class="stats">
+              <div class="stat"><div class="v" style="color:var(--green)">${r.correct}</div><div class="k">Correct</div></div>
+              <div class="stat"><div class="v" style="color:var(--red)">${r.wrong}</div><div class="k">Wrong</div></div>
+              <div class="stat"><div class="v">${r.skipped}</div><div class="k">Skipped</div></div>
+              <div class="stat"><div class="v">${acc}%</div><div class="k">Accuracy${at.elapsedSec ? ` · ${mmss(at.elapsedSec)}` : ""}</div></div>
+            </div>
+          </div>
+        </section>
+        <section class="panel pad bars" style="margin-top:18px">
+          <h2 class="section-title" style="margin-bottom:10px">By subject</h2>
+          ${Object.entries(r.perSubject).map(([s, v]) => { const t = v.correct + v.wrong + v.skipped; return `<div class="b"><span>${esc(subjName(s))}</span><span class="track"><i style="width:${(v.correct / t) * 100}%;background:var(--green)"></i><i style="width:${(v.wrong / t) * 100}%;background:var(--red)"></i></span><span class="num muted">${v.correct}/${t}</span></div>`; }).join("")}
+        </section>
+        <section class="panel pad" style="margin-top:18px">
+          <div class="row" style="margin-bottom:6px"><h2 class="section-title">Solutions</h2><span class="spacer"></span>
+            <div class="filters" id="filters"></div></div>
+          <div id="review"></div>
+        </section>
+        <div class="row" style="margin-top:22px;justify-content:center"><button class="btn primary big" data-act="home">Build another paper</button></div>
+        ${contactLine() ? `<footer class="site-foot">Doubt in a solution? ${contactLine("")}</footer>` : ""}
+      </div>`;
+    const counts = { all: r.items.length, wrong: r.wrong, skipped: r.skipped, marked: r.items.filter((i) => i.marked).length };
+    const paint = () => {
+      $("#filters").innerHTML = [["all", "All"], ["wrong", "Wrong"], ["skipped", "Skipped"], ["marked", "Marked"]].map(([k, t]) => `<button class="chip ${filter === k ? "on" : ""}" data-act="filter" data-k="${k}" ${counts[k] ? "" : "disabled"}>${t}<span class="n">${counts[k]}</span></button>`).join("");
+      const list = r.items.map((it, i) => ({ it, i })).filter(({ it }) => filter === "all" || (filter === "marked" ? it.marked : it.state === filter));
+      const el = $("#review");
+      el.innerHTML = list.map(({ it, i }) => `
+        <article class="review-item">
+          <div class="qmeta"><span class="qnum">Q${i + 1}</span><span class="state ${it.state}">${it.state === "correct" ? "Correct" : it.state === "wrong" ? "Wrong" : "Skipped"}</span><span class="tag">${esc(it.source || "PYQ")}</span><span>${esc(chapName(it.chapter))}</span></div>
+          <div class="qtext">${fmt(it.q)}</div>
+          <div class="opts">${it.options.map((o, j) => `<div class="opt ${j === it.answer ? "correct" : j === it.selected ? "wrong" : ""}" style="cursor:default"><span class="letter">${L[j]}</span><span>${fmt(o)}${j === it.answer ? ` <span class="faint" style="font-size:13px">· ${j === it.selected ? "your answer, correct" : "correct answer"}</span>` : j === it.selected ? ' <span class="faint" style="font-size:13px">· your answer</span>' : ""}</span></div>`).join("")}</div>
+          <div class="sol"><h4>Solution</h4>${fmt(it.solution)}</div>
+        </article>`).join("") || `<p class="empty">Nothing in this filter.</p>`;
+      typeset(el);
+    };
+    ACT = { logout, home: () => renderStudentHome(), filter: (el) => { filter = el.dataset.k; paint(); } };
+    paint();
+    window.scrollTo({ top: 0 });
+    try { S.me = await api.call("me"); } catch {}
+  }
+
+  // ================= ADMIN =================
+  async function renderAdmin(tab) {
+    window.Cosmos.setMode("app");
+    S.adminTab = tab || S.adminTab;
+    let ov = { pendingPayments: 0 };
+    try { [ov, S.catalog] = await Promise.all([api.call("adminOverview"), api.call("catalog")]); } catch (e) { if (!S.me) return; }
+    const tabs = [["overview", "Overview"], ["students", "Students"], ["payments", "Payments"], ["questions", "Questions"], ["settings", "Settings"]];
+    app.innerHTML = topBar() + `<div class="wrap">
+      <nav class="tabs" role="tablist">${tabs.map(([k, t]) => `<button role="tab" aria-selected="${S.adminTab === k}" class="${S.adminTab === k ? "on" : ""}" data-act="tab" data-k="${k}">${t}${k === "payments" && ov.pendingPayments ? `<span class="badge">${ov.pendingPayments}</span>` : ""}</button>`).join("")}</nav>
+      <div id="adminBody"></div></div>`;
+    ACT = { logout, tab: (el) => renderAdmin(el.dataset.k) };
+    const body = $("#adminBody");
+    const views = { overview: adminOverview, students: adminStudents, payments: adminPayments, questions: adminQuestions, settings: adminSettings };
+    await views[S.adminTab](body, ov);
+  }
+  const addActs = (o) => Object.assign(ACT, o);
+
+  function adminOverview(body, ov) {
+    body.innerHTML = `
+      <div class="statgrid">
+        <div class="panel pad"><div class="muted">Students</div><div class="bignum">${ov.students}</div><div class="faint">${ov.activeStudents} active</div></div>
+        <div class="panel pad"><div class="muted">Questions in bank</div><div class="bignum">${ov.questions}</div></div>
+        <div class="panel pad"><div class="muted">Papers submitted</div><div class="bignum">${ov.attempts}</div></div>
+        <div class="panel pad"><div class="muted">Revenue</div><div class="bignum">₹${ov.revenue}</div><div class="faint">confirmed payments</div></div>
+      </div>
+      ${ov.pendingPayments ? `<section class="panel pad row" style="margin-top:18px;border-color:var(--amber)"><div>${plural(ov.pendingPayments, "UPI payment")} waiting for your approval.</div><span class="spacer"></span><button class="btn primary" data-act="tab" data-k="payments">Review payments</button></section>` : ""}
+      <section class="panel pad" style="margin-top:18px"><h2 class="section-title">How passkeys work</h2>
+        <p class="muted" style="max-width:70ch;margin:6px 0 0">Create a student in the Students tab and you get a one-time passkey to send them. The app stores only a keyed fingerprint of it, so nobody (not even you) can read it back later. With device lock on, a passkey works on the first device it's used on; you can reset that or issue a new passkey at any time.</p>
+        <button class="btn" style="margin-top:14px" data-act="tab" data-k="students">Create a student passkey</button></section>`;
+  }
+
+  async function adminStudents(body) {
+    const list = await api.call("listStudents");
+    body.innerHTML = `
+      <section class="panel pad"><h2 class="section-title" style="margin-bottom:12px">New student</h2>
+        <form id="newStu" class="grid3">
+          <div class="field" style="margin:0"><label for="sName">Name</label><input class="input" id="sName" maxlength="80" required></div>
+          <div class="field" style="margin:0"><label for="sContact">Phone or email (optional)</label><input class="input" id="sContact" maxlength="120"></div>
+          <div class="field" style="margin:0"><label for="sCred">Free attempts</label><input class="input num" id="sCred" type="number" min="0" max="100" value="0"></div>
+          <button class="btn primary" id="sBtn">Create passkey</button>
+        </form><p class="err" id="sErr"></p></section>
+      <section class="panel pad" style="margin-top:18px"><h2 class="section-title" style="margin-bottom:8px">${plural(list.length, "student")}</h2>
+        ${list.length ? `<div class="table-wrap"><table><thead><tr><th>Name</th><th>Passkey ends</th><th>Attempts left</th><th>Papers</th><th>Device</th><th>Last sign-in</th><th></th></tr></thead><tbody>
+        ${list.map((s) => `<tr style="${s.active ? "" : "opacity:.55"}"><td><b>${esc(s.name)}</b><div class="faint" style="font-size:13px">${esc(s.contact)}</div>${s.active ? "" : '<span class="state wrong">Paused</span>'}</td>
+          <td class="num">…${esc(s.keyHint)}</td><td class="num">${s.credits}</td><td class="num">${s.attempts}</td><td>${s.deviceBound ? "Linked" : '<span class="faint">Not yet</span>'}</td><td class="faint">${s.lastLogin ? when(s.lastLogin) : "Never"}</td>
+          <td><div class="row" style="gap:6px;justify-content:flex-end">
+            <button class="btn small" data-act="credits" data-id="${s.id}">Add attempts</button>
+            ${s.deviceBound ? `<button class="btn small ghost" data-act="resetDev" data-id="${s.id}">Reset device</button>` : ""}
+            <button class="btn small ghost" data-act="newKey" data-id="${s.id}">New passkey</button>
+            <button class="btn small ghost" data-act="pause" data-id="${s.id}" data-on="${s.active}">${s.active ? "Pause" : "Resume"}</button>
+            <button class="btn small danger" data-act="del" data-id="${s.id}">Delete</button></div></td></tr>`).join("")}
+        </tbody></table></div>` : `<p class="empty">No students yet. Create one above and send them their passkey.</p>`}
+      </section>`;
+    const byId = (id) => list.find((s) => s.id === id);
+    $("#newStu").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await busy($("#sBtn"), async () => {
+        try { const r = await api.call("createStudent", { name: $("#sName").value, contact: $("#sContact").value, credits: $("#sCred").value }); showPasskey(r.student, r.passkey); }
+        catch (ex) { $("#sErr").textContent = ex.message; }
+      });
+    });
+    addActs({
+      credits: (el) => {
+        const s = byId(el.dataset.id);
+        modal(`<h2>Add attempts for ${esc(s.name)}</h2><p class="muted">Each attempt lets them start one paper. Use this for cash payments or free trials.</p>
+          <form id="credForm"><div class="field"><label for="credN">Number of attempts</label><input class="input num" id="credN" type="number" min="1" max="100" value="1"></div>
+          <p class="err" id="credErr"></p><div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn primary">Add attempts</button></div></form>`, { acts: { close: closeModal } });
+        $("#credForm").addEventListener("submit", async (e) => { e.preventDefault(); try { await api.call("addCredits", { id: s.id, amount: $("#credN").value }); closeModal(); toast("Attempts added.", "good"); renderAdmin("students"); } catch (ex) { $("#credErr").textContent = ex.message; } });
+      },
+      resetDev: async (el) => { const s = byId(el.dataset.id); if (await confirmBox("Reset device link?", `${esc(s.name)} will be signed out and can sign in on a new device with the same passkey.`, "Reset device")) { await api.call("resetDevice", { id: s.id }); toast("Device link reset.", "good"); renderAdmin("students"); } },
+      newKey: async (el) => { const s = byId(el.dataset.id); if (await confirmBox("Issue a new passkey?", `The current passkey for ${esc(s.name)} stops working immediately. Attempts and history are kept.`, "Issue new passkey")) { const r = await api.call("regenerateKey", { id: s.id }); showPasskey(r.student, r.passkey); } },
+      pause: async (el) => { const s = byId(el.dataset.id); await api.call("updateStudent", { id: s.id, active: !s.active }); toast(s.active ? "Passkey paused." : "Passkey resumed.", "good"); renderAdmin("students"); },
+      del: async (el) => { const s = byId(el.dataset.id); if (await confirmBox("Delete this student?", `${esc(s.name)}'s passkey stops working and their remaining ${plural(s.credits, "attempt")} are lost. This can't be undone.`, "Delete student", true)) { await api.call("deleteStudent", { id: s.id }); toast("Student deleted."); renderAdmin("students"); } },
+    });
+  }
+  function showPasskey(student, key) {
+    const msg = `Hi ${student.name}, your Event Horizon passkey is ${key}\nSign in here: ${location.href.split("#")[0]}\nKeep it private; it works on one device.`;
+    modal(`<h2>Passkey for ${esc(student.name)}</h2>
+      <p class="muted">Send this to the student now. It is shown only once; the app keeps just a fingerprint of it.</p>
+      <div class="passkey" id="pkShow">${esc(key)}</div>
+      <div class="row" style="margin-top:16px">
+        <button class="btn primary" data-act="copy">Copy passkey</button>
+        <a class="btn" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Share on WhatsApp</a>
+        <span class="spacer"></span><button class="btn ghost" data-act="done">Done</button></div>`,
+    { sticky: true, acts: {
+      copy: async () => { try { await navigator.clipboard.writeText(key); toast("Passkey copied.", "good"); } catch { const r = document.createRange(); r.selectNodeContents($("#pkShow")); getSelection().removeAllRanges(); getSelection().addRange(r); toast("Selected. Press Ctrl+C to copy."); } },
+      done: () => { closeModal(); renderAdmin("students"); },
+    } });
+  }
+
+  async function adminPayments(body) {
+    const list = await api.call("listPayments");
+    const pending = list.filter((p) => p.status === "pending"), rest = list.filter((p) => p.status !== "pending");
+    const row = (p, actions) => `<tr><td>${esc(p.studentName)}</td><td>${p.method === "upi" ? "UPI" : p.method === "razorpay" ? "Razorpay" : "Preview"}</td><td class="num">${esc(p.utr || p.paymentId || "—")}</td><td class="num">₹${p.amount}</td><td class="faint">${when(p.createdAt)}</td>
+      <td>${actions ? `<div class="row" style="gap:6px"><button class="btn small primary" data-act="approve" data-id="${p.id}">Approve</button><button class="btn small danger" data-act="reject" data-id="${p.id}">Reject</button></div>` : `<span class="state ${p.status === "approved" ? "correct" : "wrong"}">${p.status === "approved" ? "Approved" : "Rejected"}</span>`}</td></tr>`;
+    const head = `<thead><tr><th>Student</th><th>Method</th><th>UTR / payment ID</th><th>Amount</th><th>Date</th><th></th></tr></thead>`;
+    body.innerHTML = `
+      <section class="panel pad"><h2 class="section-title">Waiting for approval</h2><p class="muted" style="margin:4px 0 12px">Match each UTR with the credit in your bank or UPI app before approving. Approving adds one attempt.</p>
+        ${pending.length ? `<div class="table-wrap"><table>${head}<tbody>${pending.map((p) => row(p, true)).join("")}</tbody></table></div>` : `<p class="empty">No payments are waiting.</p>`}</section>
+      <section class="panel pad" style="margin-top:18px"><h2 class="section-title" style="margin-bottom:8px">History</h2>
+        ${rest.length ? `<div class="table-wrap"><table>${head}<tbody>${rest.map((p) => row(p, false)).join("")}</tbody></table></div>` : `<p class="empty">Payments will be listed here.</p>`}</section>`;
+    addActs({
+      approve: async (el) => { await api.call("reviewPayment", { id: el.dataset.id, approve: true }); toast("Approved. One attempt added.", "good"); renderAdmin("payments"); },
+      reject: async (el) => { if (await confirmBox("Reject this payment?", "The student won't get an attempt for this UTR.", "Reject", true)) { await api.call("reviewPayment", { id: el.dataset.id, approve: false }); renderAdmin("payments"); } },
+    });
+  }
+
+  async function adminQuestions(body) {
+    const all = await api.call("listQuestions");
+    const f = S.qf || (S.qf = { subject: "", chapter: "", text: "" });
+    body.innerHTML = `
+      <section class="panel pad">
+        <div class="row" style="margin-bottom:14px"><h2 class="section-title">Question bank</h2><span class="spacer"></span>
+          <button class="btn small" data-act="import">Import JSON</button><button class="btn small" data-act="export">Export JSON</button><button class="btn small primary" data-act="add">Add question</button></div>
+        <div class="filters3">
+          <div class="field"><label for="fSub">Subject</label><select class="input" id="fSub"><option value="">All subjects</option>${S.catalog.map((s) => `<option value="${s.code}" ${f.subject === s.code ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select></div>
+          <div class="field"><label for="fCh">Chapter</label><select class="input" id="fCh"></select></div>
+          <div class="field"><label for="fTxt">Search text or source</label><input class="input" id="fTxt" value="${esc(f.text)}"></div>
+        </div>
+        <div id="qlist"></div>
+      </section>`;
+    const paintCh = () => {
+      const s = S.catalog.find((x) => x.code === f.subject);
+      $("#fCh").innerHTML = `<option value="">All chapters</option>` + (s ? s.chapters.map((c) => `<option value="${c.id}" ${f.chapter === c.id ? "selected" : ""}>${esc(c.name)} (${c.count})</option>`).join("") : "");
+    };
+    const paintList = () => {
+      const t = f.text.toLowerCase();
+      const rows = all.filter((q) => (!f.subject || q.subject === f.subject) && (!f.chapter || q.chapter === f.chapter) && (!t || (q.q + " " + q.source).toLowerCase().includes(t)));
+      const el = $("#qlist");
+      el.innerHTML = `<p class="faint" style="font-size:13.5px">${plural(rows.length, "question")}</p>` + rows.slice(0, 150).map((q) => `
+        <div class="qrow"><div style="flex:1;min-width:0"><div class="qmeta" style="margin-bottom:4px"><span class="tag">${esc(q.source || "—")}</span><span>${esc(subjName(q.subject))} · ${esc(chapName(q.chapter))}</span><span>Answer ${L[q.answer]}</span></div><div class="txt">${fmt(q.q)}</div></div>
+        <div class="row" style="gap:6px;align-items:flex-start"><button class="btn small" data-act="edit" data-id="${q.id}">Edit</button><button class="btn small danger" data-act="delq" data-id="${q.id}">Delete</button></div></div>`).join("") + (rows.length > 150 ? `<p class="faint">Showing the first 150. Narrow the filters to see more.</p>` : "");
+      typeset(el);
+    };
+    paintCh(); paintList();
+    $("#fSub").addEventListener("change", (e) => { f.subject = e.target.value; f.chapter = ""; paintCh(); paintList(); });
+    $("#fCh").addEventListener("change", (e) => { f.chapter = e.target.value; paintList(); });
+    let tt; $("#fTxt").addEventListener("input", (e) => { clearTimeout(tt); tt = setTimeout(() => { f.text = e.target.value; paintList(); }, 250); });
+    addActs({
+      add: () => editQuestion({ chapter: f.chapter || "", source: "", q: "", options: ["", "", "", ""], answer: 0, solution: "" }),
+      edit: (el) => editQuestion(all.find((q) => q.id === el.dataset.id)),
+      delq: async (el) => { if (await confirmBox("Delete this question?", "It will no longer appear in new papers. Past results keep their copy.", "Delete question", true)) { await api.call("deleteQuestion", { id: el.dataset.id }); toast("Question deleted."); renderAdmin("questions"); } },
+      export: () => {
+        const data = JSON.stringify(all.map(({ id, ...q }) => ({ ...q, answer: "abcd"[q.answer] })), null, 1);
+        modal(`<h2>Export question bank</h2><p class="muted">${plural(all.length, "question")} as JSON. Keep this as a backup or edit it and import it later.</p>
+          <div class="row"><button class="btn primary" data-act="copy">Copy JSON</button><a class="btn" id="dl" download="event-horizon-questions.json">Download file</a><span class="spacer"></span><button class="btn ghost" data-act="close">Close</button></div>`,
+        { acts: { close: closeModal, copy: async () => { try { await navigator.clipboard.writeText(data); toast("Copied.", "good"); } catch { toast("Copy is blocked here. Use Download.", "bad"); } } } });
+        $("#dl").href = URL.createObjectURL(new Blob([data], { type: "application/json" }));
+      },
+      import: () => {
+        const ex = `[\n  {\n    "chapter": "QM-3",\n    "source": "GATE 2019",\n    "q": "Question text with LaTeX like \\\\(E = \\\\hbar\\\\omega\\\\)",\n    "options": ["...", "...", "...", "..."],\n    "answer": "b",\n    "solution": "Worked solution..."\n  }\n]`;
+        modal(`<h2>Import questions</h2><p class="muted">Paste a JSON array or choose a .json file. Every question needs a chapter ID, 4 options, the correct answer (a–d) and a solution. Write maths between \\( and \\).</p>
+          <details style="margin:8px 0 14px"><summary class="muted" style="cursor:pointer">Format and chapter IDs</summary><div class="code" style="margin-top:8px">${esc(ex)}</div>
+          <div class="code" style="margin-top:8px;max-height:200px;overflow:auto">${S.catalog.map((s) => s.chapters.map((c) => `${c.id}  ${esc(s.name)}: ${esc(c.name)}`).join("\n")).join("\n")}</div></details>
+          <div class="field"><label for="impFile">JSON file</label><input type="file" id="impFile" accept=".json,application/json" class="input"></div>
+          <div class="field"><label for="impTxt">Or paste JSON</label><textarea class="input code" id="impTxt" rows="8"></textarea></div>
+          <div id="impRes"></div>
+          <div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="close">Close</button><button class="btn primary" data-act="go">Import</button></div>`,
+        { wide: true, acts: {
+          close: () => { closeModal(); renderAdmin("questions"); },
+          go: async (el) => busy(el, async () => {
+            let arr; try { arr = JSON.parse($("#impTxt").value); } catch { $("#impRes").innerHTML = `<p class="err">That isn't valid JSON. Check commas and quotes.</p>`; return; }
+            try {
+              const r = await api.call("importQuestions", { questions: arr });
+              $("#impRes").innerHTML = `<p style="color:var(--green)">Imported ${plural(r.added, "question")}.</p>${r.rejected ? `<p class="err">${plural(r.rejected, "question")} skipped:</p><div class="code">${esc(r.problems.join("\n"))}</div>` : ""}`;
+            } catch (ex) { $("#impRes").innerHTML = `<p class="err">${esc(ex.message)}</p>`; }
+          }),
+        } });
+        $("#impFile").addEventListener("change", async (e) => { const file = e.target.files[0]; if (file) $("#impTxt").value = await file.text(); });
+      },
+    });
+  }
+
+  function editQuestion(q) {
+    const opts = S.catalog.map((s) => `<optgroup label="${esc(s.name)}">${s.chapters.map((c) => `<option value="${c.id}" ${q.chapter === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</optgroup>`).join("");
+    modal(`<h2>${q.id ? "Edit question" : "Add question"}</h2><p class="muted">Write maths between \\( and \\), for example \\(\\frac{h}{2e}\\).</p>
+      <div class="grid2" style="margin-top:12px">
+        <form id="qForm">
+          <div class="grid2"><div class="field"><label for="qCh">Chapter</label><select class="input" id="qCh" required><option value="">Choose…</option>${opts}</select></div>
+          <div class="field"><label for="qSrc">Source</label><input class="input" id="qSrc" placeholder="GATE 2021" value="${esc(q.source)}"></div></div>
+          <div class="field"><label for="qQ">Question</label><textarea class="input" id="qQ" rows="4">${esc(q.q)}</textarea></div>
+          ${q.options.map((o, i) => `<div class="field"><label for="qO${i}">Option ${L[i]}</label><input class="input" id="qO${i}" value="${esc(o)}"></div>`).join("")}
+          <div class="field"><label>Correct answer</label><div class="seg" style="grid-template-columns:repeat(4,1fr)" id="qAns">${L.map((l, i) => `<button type="button" data-a="${i}" class="${q.answer === i ? "on" : ""}">${l}</button>`).join("")}</div></div>
+          <div class="field"><label for="qSol">Solution</label><textarea class="input" id="qSol" rows="5">${esc(q.solution)}</textarea></div>
+          <p class="err" id="qErr"></p>
+          <div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn primary">Save question</button></div>
+        </form>
+        <div><div class="muted" style="font-size:13px;margin-bottom:6px">Preview</div><div class="panel pad" id="qPrev" style="background:rgba(4,6,20,.6)"></div></div>
+      </div>`, { wide: true, sticky: true, acts: { close: closeModal } });
+    let ans = q.answer;
+    const read = () => ({ id: q.id, chapter: $("#qCh").value, source: $("#qSrc").value, q: $("#qQ").value, options: [0, 1, 2, 3].map((i) => $("#qO" + i).value), answer: ans, solution: $("#qSol").value });
+    const prev = () => { const d = read(); const p = $("#qPrev"); p.innerHTML = `<div class="qtext" style="font-size:16px">${fmt(d.q) || '<span class="faint">Question text</span>'}</div><div class="opts">${d.options.map((o, i) => `<div class="opt ${i === ans ? "correct" : ""}"><span class="letter">${L[i]}</span><span>${fmt(o)}</span></div>`).join("")}</div><div class="sol"><h4>Solution</h4>${fmt(d.solution)}</div>`; typeset(p); };
+    let pt; $("#qForm").addEventListener("input", () => { clearTimeout(pt); pt = setTimeout(prev, 400); });
+    $("#qAns").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; ans = Number(b.dataset.a); $$("#qAns button").forEach((x) => x.classList.toggle("on", x === b)); prev(); });
+    $("#qForm").addEventListener("submit", async (e) => { e.preventDefault(); try { await api.call("saveQuestion", { question: read() }); closeModal(); toast("Question saved.", "good"); renderAdmin("questions"); } catch (ex) { $("#qErr").textContent = ex.message; } });
+    prev();
+  }
+
+  async function adminSettings(body) {
+    const s = await api.call("getSettings");
+    body.innerHTML = `
+      <section class="panel pad" style="max-width:720px"><h2 class="section-title" style="margin-bottom:14px">Payments</h2>
+        <form id="setForm">
+          <p class="muted" style="margin-top:0">Online payments (Razorpay): <b style="color:${s.razorpay ? "var(--green)" : "var(--muted)"}">${s.razorpay ? "connected" : "not connected"}</b>. ${s.demo ? "In preview mode payments are simulated." : "Razorpay keys are set on the server, see README."}</p>
+          <div class="grid2"><div class="field"><label for="upi">Your UPI ID for direct payments</label><input class="input" id="upi" placeholder="yourname@okaxis" value="${esc(s.upiId)}"></div>
+          <div class="field"><label for="payee">Name shown to students</label><input class="input" id="payee" value="${esc(s.payeeName)}"></div></div>
+          <p class="faint" style="font-size:13.5px;margin-top:0">With a UPI ID, students see a QR code and send you the 12-digit UTR; you approve it in Payments.</p>
+          <h2 class="section-title" style="margin:22px 0 10px">Contact details shown to students</h2>
+          <div class="grid2"><div class="field"><label for="cphone">Phone / WhatsApp number</label><input class="input" id="cphone" inputmode="tel" placeholder="8005882710" value="${esc(s.contactPhone || "")}"></div>
+          <div class="field"><label for="cweb">Your website</label><input class="input" id="cweb" placeholder="https://…" value="${esc(s.website || "")}"></div></div>
+          <p class="faint" style="font-size:13.5px;margin-top:0">Shown on the sign-in page, the payment window and under results. Leave both empty to hide them.</p>
+          <h2 class="section-title" style="margin:22px 0 10px">Access and marking</h2>
+          <div class="row" style="margin-bottom:16px"><button type="button" class="switch ${s.bindDevice ? "on" : ""}" id="bind" role="switch" aria-checked="${s.bindDevice}" aria-label="Lock each passkey to one device"></button><div><b>Lock each passkey to one device</b><div class="faint" style="font-size:13.5px">Stops students from sharing a passkey. You can reset a student's device anytime.</div></div></div>
+          <div class="field" style="max-width:300px"><label for="neg">Negative marking per wrong answer</label><select class="input" id="neg">
+            ${[[0, "None"], [0.25, "−¼ mark"], [1 / 3, "−⅓ mark (GATE style)"]].map(([v, t]) => `<option value="${v}" ${Math.abs(s.negative - v) < 1e-6 ? "selected" : ""}>${t}</option>`).join("")}</select></div>
+          <p class="err" id="setErr"></p>
+          <button class="btn primary" id="setBtn">Save settings</button>
+        </form></section>`;
+    let bind = s.bindDevice;
+    $("#bind").addEventListener("click", (e) => { bind = !bind; e.currentTarget.classList.toggle("on", bind); e.currentTarget.setAttribute("aria-checked", bind); });
+    $("#setForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await busy($("#setBtn"), async () => {
+        try { const r = await api.call("updateSettings", { upiId: $("#upi").value, payeeName: $("#payee").value, contactPhone: $("#cphone").value, website: $("#cweb").value, bindDevice: bind, negative: Number($("#neg").value) }); Object.assign(S.status, { ownerName: r.payeeName, contactPhone: r.contactPhone, website: r.website, negative: r.negative }); $("#setErr").textContent = ""; toast("Settings saved.", "good"); }
+        catch (ex) { $("#setErr").textContent = ex.message; }
+      });
+    });
+  }
+
+  // ================= BOOT =================
+  function route() {
+    if (!S.me) return renderLogin();
+    if (S.me.role === "admin") return renderAdmin("overview");
+    return renderStudentHome();
+  }
+  async function boot() {
+    try {
+      if (MODE === "demo") demoCore = await makeDemoCore();
+      S.status = await api.call("status");
+      if (MODE === "demo") { S.demoCreds = await api.call("demoBootstrap"); S.status.adminReady = true; }
+    } catch (e) { app.innerHTML = `<div class="wrap"><p class="err">${esc(e.message)}</p></div>`; return; }
+    if (api.token) { try { S.me = await api.call("me"); } catch { api.setToken(null); } }
+    if (S.me && S.me.role === "student") {
+      try { const h = await api.call("listAttempts"); const a = h.find((x) => x.status === "active"); if (a) { S.catalog = await api.call("catalog"); return openExamById(a.id); } } catch {}
+    }
+    route();
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
